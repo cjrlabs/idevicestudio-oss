@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IMEI-Tool.com client. JSON via System.Text.Json source generation only. -->
+  <ItemGroup>
+    <ProjectReference Include="..\IDeviceStudio.Core\IDeviceStudio.Core.csproj" />
+  </ItemGroup>
+</Project>

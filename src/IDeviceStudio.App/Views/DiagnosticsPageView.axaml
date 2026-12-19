@@ -1,0 +1,349 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:diag="using:IDeviceStudio.Core.Diagnostics"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.DiagnosticsPageView"
+             x:DataType="vm:DiagnosticsPageViewModel">
+  <UserControl.Styles>
+    <Style Selector="ListBox.reports, ListBox.log">
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="ListBox.reports ListBoxItem" x:DataType="vm:CrashReportItemViewModel">
+      <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}" />
+      <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+      <Setter Property="Padding" Value="8,6" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <!-- Log rows are dense: many lines on screen matter more than air. -->
+    <Style Selector="ListBox.log ListBoxItem">
+      <Setter Property="Padding" Value="8,2" />
+      <Setter Property="MinHeight" Value="0" />
+      <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="ListBox.log TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style Selector="Ellipse.level">
+      <Setter Property="Width" Value="6" />
+      <Setter Property="Height" Value="6" />
+      <Setter Property="Fill" Value="Transparent" />
+    </Style>
+    <Style Selector="Ellipse.level.attention">
+      <Setter Property="Fill" Value="{DynamicResource WarningBrush}" />
+    </Style>
+    <Style Selector="Ellipse.level.error">
+      <Setter Property="Fill" Value="{DynamicResource ErrorBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <!-- No device: same empty state as the device page. -->
+    <StackPanel IsVisible="{Binding !HasDevice}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="360">
+      <Path Classes="icon" Data="{StaticResource IconCable}" HorizontalAlignment="Center" Margin="0,0,0,8">
+        <Path.RenderTransform>
+          <ScaleTransform ScaleX="2" ScaleY="2" />
+        </Path.RenderTransform>
+      </Path>
+      <TextBlock Classes="title" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,12,0,0"
+                 Text="{x:Static res:Strings.DevicesNone}" />
+      <TextBlock Classes="secondary" HorizontalAlignment="Center" TextAlignment="Center"
+                 Text="{x:Static res:Strings.DevicesNoneHint}" />
+    </StackPanel>
+
+    <Grid IsVisible="{Binding HasDevice}" Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,*">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="1100" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,12">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavDiagnostics}" />
+        <TextBlock Classes="secondary" Text="{Binding SubtitleText}" />
+        <TabStrip Margin="-12,8,0,0" SelectedIndex="{Binding Section}" IsVisible="{Binding DeviceReady}">
+          <TabStripItem Content="{x:Static res:Strings.CrashSectionTitle}" />
+          <TabStripItem Content="{x:Static res:Strings.LogSectionTitle}" />
+        </TabStrip>
+      </StackPanel>
+
+      <!-- Not trusted, restarting, error: the device page has the explanation and the buttons. -->
+      <Border Grid.Row="1" Classes="card" IsVisible="{Binding DeviceNotReady}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{x:Static res:Strings.DiagnosticsNotReady}" TextWrapping="Wrap" />
+          <Button Classes="accent" Content="{x:Static res:Strings.ActionShowDevice}"
+                  Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ShowDeviceCommand}" />
+        </StackPanel>
+      </Border>
+
+      <!-- ===== Crash reports: list ===== -->
+      <Grid Grid.Row="2" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="DeviceReady" />
+            <Binding Path="IsCrashSection" />
+            <Binding Path="!IsViewing" />
+          </MultiBinding>
+        </Grid.IsVisible>
+
+        <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+          <Button Margin="0,0,8,6" Content="{x:Static res:Strings.ActionRefresh}"
+                  IsEnabled="{Binding CanAct}" Command="{Binding RefreshCommand}" />
+          <Button Margin="0,0,8,6" Content="{Binding ExportText}"
+                  IsEnabled="{Binding CanAct}" Command="{Binding ExportCommand}" />
+          <Button x:Name="DeleteButton" Margin="0,0,16,6" Content="{x:Static res:Strings.ActionDelete}">
+            <Button.IsEnabled>
+              <MultiBinding Converter="{x:Static BoolConverters.And}">
+                <Binding Path="CanAct" />
+                <Binding Path="HasSelection" />
+              </MultiBinding>
+            </Button.IsEnabled>
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <StackPanel Spacing="12" MaxWidth="320">
+                  <TextBlock Text="{x:Static res:Strings.CrashDeleteConfirm}" TextWrapping="Wrap" />
+                  <Button Classes="accent" HorizontalAlignment="Right"
+                          Content="{x:Static res:Strings.ActionDelete}" Click="OnConfirmDelete" />
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+          <CheckBox Margin="0,0,0,6" Content="{x:Static res:Strings.CrashShowSystemLogs}"
+                    IsChecked="{Binding ShowSystemLogs}" />
+        </WrapPanel>
+
+        <StackPanel Grid.Row="1" Spacing="8" Margin="0,0,0,8">
+          <!-- 30-day overview: the one place that judges the device, so it comes first. -->
+          <Border Classes="card" IsVisible="{Binding HasHealth}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.HealthSectionTitle}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Classes="status" VerticalAlignment="Center"
+                         Classes.ok="{Binding IsHealthGood}"
+                         Classes.attention="{Binding IsHealthNotice}"
+                         Classes.error="{Binding IsHealthProblem}" />
+                <TextBlock Classes="headline" Text="{Binding HealthTitle}" TextWrapping="Wrap" />
+              </StackPanel>
+              <TextBlock Text="{Binding HealthText}" TextWrapping="Wrap" />
+              <TextBlock Classes="secondary" Text="{Binding HealthCountsText}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.HealthCaveat}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <TextBlock Classes="secondary" IsVisible="{Binding IsCheckingHealth}" Text="{x:Static res:Strings.HealthChecking}" />
+          <TextBlock Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.CrashLoading}" />
+          <TextBlock Classes="secondary" IsVisible="{Binding ShowList}" Text="{Binding SummaryText}" />
+          <Border Classes="card" IsVisible="{Binding ShowEmpty}">
+            <StackPanel Spacing="6">
+              <TextBlock Text="{x:Static res:Strings.CrashEmpty}" TextWrapping="Wrap" />
+              <TextBlock Classes="secondary" Text="{Binding SummaryText}" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card" IsVisible="{Binding HasLoadError}">
+            <StackPanel Spacing="12">
+              <ContentControl Content="{Binding LoadError}" />
+              <Button Classes="accent" Content="{x:Static res:Strings.ActionTryAgain}" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" Classes="card" Padding="6" IsVisible="{Binding ShowList}">
+          <Grid RowDefinitions="Auto,*">
+            <!-- Column headers share the widths of the rows below. -->
+            <Grid Grid.Row="0" Margin="8,4,8,6" ColumnDefinitions="28,150,*,150,80,Auto">
+              <TextBlock Grid.Column="1" Classes="caption" Text="{x:Static res:Strings.CrashColumnKind}" />
+              <TextBlock Grid.Column="2" Classes="caption" Text="{x:Static res:Strings.CrashColumnProcess}" />
+              <TextBlock Grid.Column="3" Classes="caption" Text="{x:Static res:Strings.CrashColumnTime}" />
+              <TextBlock Grid.Column="4" Classes="caption" Text="{x:Static res:Strings.CrashColumnSize}" TextAlignment="Right" />
+              <Border Grid.Column="5" Width="96" />
+            </Grid>
+            <ListBox Grid.Row="1" Classes="reports" x:Name="ReportList"
+                     ItemsSource="{Binding Reports}" SelectionMode="Multiple,Toggle"
+                     DoubleTapped="OnReportDoubleTapped">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="vm:CrashReportItemViewModel">
+                  <Grid ColumnDefinitions="28,150,*,150,80,Auto">
+                    <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected}" VerticalAlignment="Center"
+                              MinWidth="0" Padding="0" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                      <Ellipse Classes="status" VerticalAlignment="Center"
+                               Classes.attention="{Binding IsAttention}"
+                               Classes.error="{Binding IsError}" />
+                      <TextBlock Text="{Binding KindText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Text="{Binding Process}" ToolTip.Tip="{Binding FileName}"
+                               TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <TextBlock Grid.Column="3" Classes="secondary" Text="{Binding TimeText}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Classes="secondary" Text="{Binding SizeText}"
+                               TextAlignment="Right" VerticalAlignment="Center" />
+                    <Button Grid.Column="5" Width="84" Margin="12,0,0,0" HorizontalContentAlignment="Center"
+                            Content="{x:Static res:Strings.ActionView}"
+                            Command="{Binding $parent[UserControl].((vm:DiagnosticsPageViewModel)DataContext).ViewCommand}"
+                            CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+
+        <ContentControl Grid.Row="3" Margin="0,10,0,0" Content="{Binding ActionError}"
+                        IsVisible="{Binding ActionError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="12" Margin="0,10,0,0" IsVisible="{Binding HasMessage}">
+          <TextBlock Classes="secondary" Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" />
+          <Button Content="{x:Static res:Strings.ActionOpenFolder}" IsVisible="{Binding LastExportFolder, Converter={x:Static ObjectConverters.IsNotNull}}"
+                  Command="{Binding OpenExportFolderCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <!-- ===== Crash reports: viewer (replaces the list; Back returns to it) ===== -->
+      <Grid Grid.Row="2" RowDefinitions="Auto,Auto,Auto,*">
+        <Grid.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="IsCrashSection" />
+            <Binding Path="IsViewing" />
+          </MultiBinding>
+        </Grid.IsVisible>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,10">
+          <Button Content="{x:Static res:Strings.ActionBack}" Command="{Binding CloseViewerCommand}" />
+          <StackPanel VerticalAlignment="Center" Spacing="2">
+            <TextBlock Classes="headline" Text="{Binding Viewing.Process, FallbackValue=''}" />
+            <TextBlock Classes="caption" Text="{Binding Viewing.FileName, FallbackValue=''}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- At a glance: plain words first, facts second, developer details folded away. -->
+        <ScrollViewer Grid.Row="1" MaxHeight="380" Margin="0,0,0,12" IsVisible="{Binding HasAnalysis}">
+          <Border Classes="card">
+            <StackPanel Spacing="10" DataContext="{Binding Analysis}" x:DataType="vm:CrashAnalysisViewModel">
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.AnalysisTitle}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Classes="status" VerticalAlignment="Center"
+                         Classes.error="{Binding IsSevere}" Classes.attention="{Binding !IsSevere}" />
+                <TextBlock Classes="headline" Text="{Binding Title}" TextWrapping="Wrap" />
+              </StackPanel>
+              <TextBlock Text="{Binding Explanation}" TextWrapping="Wrap" />
+              <TextBlock Classes="caption" IsVisible="{Binding IsPanic}" Text="{x:Static res:Strings.AnalysisPanicNote}" TextWrapping="Wrap" />
+
+              <StackPanel Spacing="4" IsVisible="{Binding HasSensors}" Margin="0,4,0,0">
+                <TextBlock Classes="secondary" Text="{x:Static res:Strings.AnalysisSensors}" />
+                <ItemsControl ItemsSource="{Binding Sensors}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:LabeledValue">
+                      <Grid ColumnDefinitions="120,*" Margin="0,2">
+                        <TextBlock FontFamily="Consolas,monospace" Text="{Binding Label}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+
+              <ItemsControl ItemsSource="{Binding Facts}" Margin="0,4,0,0">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:LabeledValue">
+                    <Grid ColumnDefinitions="170,*" Margin="0,3">
+                      <TextBlock Classes="secondary" Text="{Binding Label}" />
+                      <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <Expander Header="{x:Static res:Strings.AnalysisFrames}" IsVisible="{Binding HasFrames}">
+                <SelectableTextBlock FontFamily="Consolas,monospace" FontSize="12" Text="{Binding FramesText}" />
+              </Expander>
+            </StackPanel>
+          </Border>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Classes="secondary" Margin="0,0,0,6" IsVisible="{Binding HasAnalysis}"
+                   Text="{x:Static res:Strings.AnalysisRaw}" />
+        <Border Grid.Row="3" Classes="card" VerticalAlignment="Top" IsVisible="{Binding HasViewError}">
+          <ContentControl Content="{Binding ViewError}" />
+        </Border>
+        <TextBox Grid.Row="3" IsReadOnly="True" AcceptsReturn="True" TextWrapping="NoWrap" IsVisible="{Binding !HasViewError}"
+                 FontFamily="Consolas,monospace" FontSize="12"
+                 Text="{Binding ViewText}"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      </Grid>
+
+      <!-- ===== Live log ===== -->
+      <Grid Grid.Row="2" RowDefinitions="Auto,Auto,*,Auto" DataContext="{Binding Log}" x:DataType="vm:LiveLogViewModel">
+        <Grid.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="$parent[UserControl].((vm:DiagnosticsPageViewModel)DataContext).DeviceReady" />
+            <Binding Path="$parent[UserControl].((vm:DiagnosticsPageViewModel)DataContext).IsLogSection" />
+          </MultiBinding>
+        </Grid.IsVisible>
+
+        <WrapPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+          <TextBox Width="280" Margin="0,0,12,6" PlaceholderText="{x:Static res:Strings.LogFilterPlaceholder}"
+                   Text="{Binding FilterText}" />
+          <CheckBox Margin="0,0,16,6" Content="{x:Static res:Strings.LogOnlyErrors}" IsChecked="{Binding OnlyErrors}" />
+          <ComboBox Margin="0,0,16,6" MinWidth="170" IsVisible="{Binding Settings.ExpertMode}"
+                    PlaceholderText="{x:Static res:Strings.LogLevelAll}"
+                    ToolTip.Tip="{x:Static res:Strings.LogLevelTip}"
+                    ItemsSource="{Binding LevelOptions}" SelectedItem="{Binding MinimumLevel}" DisplayMemberBinding="{Binding Label}" />
+          <Button Margin="0,0,8,6" MinWidth="96" HorizontalContentAlignment="Center"
+                  Content="{Binding PauseText}" Command="{Binding TogglePauseCommand}" />
+          <Button Margin="0,0,8,6" Content="{x:Static res:Strings.ActionClear}" Command="{Binding ClearCommand}" />
+          <Button Margin="0,0,8,6" Content="{x:Static res:Strings.LogExport}"
+                  IsEnabled="{Binding HasEntries}" Command="{Binding ExportCommand}" />
+        </WrapPanel>
+
+        <StackPanel Grid.Row="1" Spacing="8" Margin="0,0,0,8">
+          <TextBlock Classes="secondary" Text="{Binding StatusText}" IsVisible="{Binding !IsInterrupted}" />
+          <Border Classes="card" IsVisible="{Binding IsInterrupted}">
+            <StackPanel Spacing="12">
+              <ContentControl Content="{Binding Error}" />
+              <TextBlock Text="{x:Static res:Strings.LogInterrupted}" TextWrapping="Wrap"
+                         IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNull}}" />
+              <Button Classes="accent" Content="{x:Static res:Strings.ActionReconnect}" Command="{Binding ReconnectCommand}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" Classes="card" Padding="6">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Grid.Row="0" Margin="8,4,8,6" ColumnDefinitions="14,70,170,*">
+              <TextBlock Grid.Column="1" Classes="caption" Text="{x:Static res:Strings.LogColumnTime}" />
+              <TextBlock Grid.Column="2" Classes="caption" Text="{x:Static res:Strings.LogColumnProcess}" />
+              <TextBlock Grid.Column="3" Classes="caption" Text="{x:Static res:Strings.LogColumnMessage}" />
+            </Grid>
+            <TextBlock Grid.Row="1" Classes="secondary" Margin="8" IsVisible="{Binding ShowNoMatches}"
+                       Text="{x:Static res:Strings.LogNoMatches}" />
+            <ListBox Grid.Row="1" Classes="log" x:Name="LogList" ItemsSource="{Binding Visible}"
+                     SelectionMode="Multiple" KeyDown="OnLogKeyDown">
+              <ListBox.ItemTemplate>
+                <DataTemplate DataType="diag:SyslogEntry">
+                  <Grid ColumnDefinitions="14,70,170,*" ToolTip.Tip="{Binding Message}">
+                    <Ellipse Grid.Column="0" Classes="level" VerticalAlignment="Center"
+                             Classes.attention="{Binding IsWarning}" Classes.error="{Binding IsError}" />
+                    <TextBlock Grid.Column="1" Classes="secondary" FontFamily="Consolas,monospace"
+                               Text="{Binding TimeText}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Text="{Binding Process}" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" Margin="0,0,12,0"
+                               IsVisible="{Binding !$parent[ListBox].((vm:LiveLogViewModel)DataContext).Settings.ExpertMode}" />
+                    <TextBlock Grid.Column="2" Text="{Binding ProcessDetail}" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" Margin="0,0,12,0" ToolTip.Tip="{Binding ProcessDetail}"
+                               IsVisible="{Binding $parent[ListBox].((vm:LiveLogViewModel)DataContext).Settings.ExpertMode}" />
+                    <TextBlock Grid.Column="3" Text="{Binding Summary}" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Spacing="4" Margin="0,10,0,0">
+          <TextBlock Classes="secondary" IsVisible="{Binding HasMessage}" Text="{Binding Message}" TextWrapping="Wrap" />
+          <ContentControl Content="{Binding ExportError}" IsVisible="{Binding ExportError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <TextBlock Classes="caption" Text="{x:Static res:Strings.LogHint}" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Panel>
+</UserControl>

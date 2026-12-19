@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppTitle" xml:space="preserve"><value>iDevice Studio</value></data>
+  <data name="NavStart" xml:space="preserve"><value>Start</value></data>
+  <data name="NavDevice" xml:space="preserve"><value>Gerät</value></data>
+  <data name="NavDiagnostics" xml:space="preserve"><value>Diagnose</value></data>
+  <data name="NavContent" xml:space="preserve"><value>Inhalte</value></data>
+  <data name="NavBackup" xml:space="preserve"><value>Backup</value></data>
+  <data name="NavFirmware" xml:space="preserve"><value>Firmware</value></data>
+  <data name="NavTools" xml:space="preserve"><value>Werkzeuge</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="SidebarDevices" xml:space="preserve"><value>GERÄTE</value></data>
+  <data name="DevicesNone" xml:space="preserve"><value>Kein Gerät verbunden</value></data>
+  <data name="DevicesNoneHint" xml:space="preserve"><value>Schließe ein iPhone oder iPad per USB-Kabel an.</value></data>
+  <data name="DeviceUnknownName" xml:space="preserve"><value>Unbekanntes Gerät</value></data>
+  <data name="DeviceSubtitleFormat" xml:space="preserve"><value>{0} · iOS {1}</value></data>
+  <data name="StartTitle" xml:space="preserve"><value>Was möchtest du tun?</value></data>
+  <data name="StartSubtitle" xml:space="preserve"><value>Wähle eine Aufgabe. iDevice Studio führt dich Schritt für Schritt durch.</value></data>
+  <data name="TaskDeviceInfo" xml:space="preserve"><value>Geräteinformationen ansehen</value></data>
+  <data name="TaskDeviceInfoDescription" xml:space="preserve"><value>Modell, iOS-Version, Speicher und Batterie.</value></data>
+  <data name="TaskCheckBeforeBuying" xml:space="preserve"><value>Gerät vor dem Kauf prüfen</value></data>
+  <data name="TaskCheckBeforeBuyingDescription" xml:space="preserve"><value>Aktivierungssperre, Blacklist-Status und Hardware in einem Bericht.</value></data>
+  <data name="TaskBackup" xml:space="preserve"><value>Gerät sichern</value></data>
+  <data name="TaskBackupDescription" xml:space="preserve"><value>Ein vollständiges Backup auf diesem Computer speichern.</value></data>
+  <data name="TaskFirmware" xml:space="preserve"><value>iOS aktualisieren oder wiederherstellen</value></data>
+  <data name="TaskFirmwareDescription" xml:space="preserve"><value>Signierte Versionen, Download und Wiederherstellung.</value></data>
+  <data name="TaskDiagnostics" xml:space="preserve"><value>Probleme untersuchen</value></data>
+  <data name="TaskDiagnosticsDescription" xml:space="preserve"><value>Batteriezustand, Absturzberichte und Live-Log.</value></data>
+  <data name="StateConnecting" xml:space="preserve"><value>Verbinde …</value></data>
+  <data name="StateReady" xml:space="preserve"><value>Verbunden</value></data>
+  <data name="StateNotPaired" xml:space="preserve"><value>Nicht vertraut</value></data>
+  <data name="StateWaitingForTrust" xml:space="preserve"><value>Warte auf „Vertrauen“</value></data>
+  <data name="StateLocked" xml:space="preserve"><value>Gesperrt</value></data>
+  <data name="StatePairingDenied" xml:space="preserve"><value>Vertrauen abgelehnt</value></data>
+  <data name="StateError" xml:space="preserve"><value>Reagiert nicht</value></data>
+  <data name="HintConnecting" xml:space="preserve"><value>Geräteinformationen werden gelesen …</value></data>
+  <data name="HintNotPaired" xml:space="preserve"><value>Entsperre das Gerät und tippe auf „Vertrauen“, falls du gefragt wirst. Bis dahin sind nur grundlegende Informationen verfügbar.</value></data>
+  <data name="HintWaitingForTrust" xml:space="preserve"><value>Tippe auf dem Gerät auf „Vertrauen“ und gib deinen Code ein.</value></data>
+  <data name="HintLocked" xml:space="preserve"><value>Entsperre das Gerät, um fortzufahren.</value></data>
+  <data name="HintPairingDenied" xml:space="preserve"><value>„Nicht vertrauen“ wurde gewählt. Stecke das Gerät ab und wieder an und tippe auf „Vertrauen“.</value></data>
+  <data name="HintError" xml:space="preserve"><value>Das Gerät hat nicht geantwortet. Schließe es neu an oder versuche es erneut.</value></data>
+  <data name="ActionTryAgain" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="ShowDetails" xml:space="preserve"><value>Details anzeigen</value></data>
+  <data name="DeviceFieldModel" xml:space="preserve"><value>Modellkennung</value></data>
+  <data name="DeviceFieldIos" xml:space="preserve"><value>iOS-Version</value></data>
+  <data name="DeviceFieldBuild" xml:space="preserve"><value>Build</value></data>
+  <data name="DeviceFieldHardware" xml:space="preserve"><value>Hardwaremodell</value></data>
+  <data name="DeviceFieldClass" xml:space="preserve"><value>Gerätetyp</value></data>
+  <data name="DeviceSectionOverview" xml:space="preserve"><value>Übersicht</value></data>
+  <data name="PlaceholderBody" xml:space="preserve"><value>Dieser Bereich kommt in einer späteren Version.</value></data>
+  <data name="AccessibleDeviceFormat" xml:space="preserve"><value>{0}, {1}</value><comment>Screen reader name of a device row: {0} = device name, {1} = state.</comment></data>
+  <data name="ActionAskTrust" xml:space="preserve"><value>Vertrauen anfragen</value></data>
+  <data name="ActionCancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="PairingWaiting" xml:space="preserve"><value>Warte auf das Gerät …</value></data>
+  <data name="PairingTimedOut" xml:space="preserve"><value>Das Gerät hat nicht rechtzeitig geantwortet. Entsperre es und frage erneut an.</value></data>
+  <data name="PairingFailed" xml:space="preserve"><value>Die Kopplung hat nicht geklappt. Schließe das Gerät neu an und frage erneut an.</value></data>
+  <data name="DeviceSectionIdentity" xml:space="preserve"><value>Identität</value></data>
+  <data name="DeviceSectionStorage" xml:space="preserve"><value>Speicher</value></data>
+  <data name="DeviceSectionBattery" xml:space="preserve"><value>Batterie</value></data>
+  <data name="DeviceSectionSecurity" xml:space="preserve"><value>Sicherheit</value></data>
+  <data name="DeviceFieldSerial" xml:space="preserve"><value>Seriennummer</value></data>
+  <data name="DeviceFieldImei" xml:space="preserve"><value>IMEI</value></data>
+  <data name="DeviceFieldImei2" xml:space="preserve"><value>IMEI 2</value></data>
+  <data name="DeviceFieldModelNumber" xml:space="preserve"><value>Modellnummer</value></data>
+  <data name="DeviceFieldActivation" xml:space="preserve"><value>Aktivierung</value></data>
+  <data name="DeviceFieldWifi" xml:space="preserve"><value>WLAN-Adresse</value></data>
+  <data name="DeviceFieldBluetooth" xml:space="preserve"><value>Bluetooth</value></data>
+  <data name="DeviceFieldFindMy" xml:space="preserve"><value>„Wo ist?“</value></data>
+  <data name="DeviceFieldCharge" xml:space="preserve"><value>Ladestand</value></data>
+  <data name="ActivationActivated" xml:space="preserve"><value>Aktiviert</value></data>
+  <data name="ActivationNotActivated" xml:space="preserve"><value>Nicht aktiviert</value></data>
+  <data name="BatteryCharging" xml:space="preserve"><value>Lädt</value></data>
+  <data name="BatteryNotCharging" xml:space="preserve"><value>Lädt nicht</value></data>
+  <data name="BatteryLevelFormat" xml:space="preserve"><value>{0} % · {1}</value></data>
+  <data name="StorageUsedFormat" xml:space="preserve"><value>{0} von {1} belegt</value></data>
+  <data name="StorageFreeFormat" xml:space="preserve"><value>{0} frei</value></data>
+  <data name="SizeGigabytesFormat" xml:space="preserve"><value>{0} GB</value></data>
+  <data name="FindMyOn" xml:space="preserve"><value>An</value></data>
+  <data name="FindMyOnHint" xml:space="preserve"><value>Die Aktivierungssperre ist aktiv. Nur der Besitzer kann sie in den Geräteeinstellungen ausschalten.</value></data>
+  <data name="FindMyOff" xml:space="preserve"><value>Aus</value></data>
+  <data name="FindMyUnknown" xml:space="preserve"><value>Unbekannt</value></data>
+  <data name="FindMyUnknownHint" xml:space="preserve"><value>Diese iOS-Version gibt den Status nicht an den Computer weiter.</value></data>
+  <data name="DetailsLoading" xml:space="preserve"><value>Details werden gelesen …</value></data>
+  <data name="DetailsFailed" xml:space="preserve"><value>Die Details konnten nicht gelesen werden. Schließe das Gerät neu an und aktualisiere.</value></data>
+  <data name="DetailsNeedTrust" xml:space="preserve"><value>Seriennummer, Speicher, Batterie und „Wo ist?“ erscheinen, sobald das Gerät diesem Computer vertraut.</value></data>
+  <data name="ActionRefresh" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="DeviceFieldBatteryHealth" xml:space="preserve"><value>Maximale Kapazität</value></data>
+  <data name="DeviceFieldCycles" xml:space="preserve"><value>Ladezyklen</value></data>
+  <data name="DeviceFieldTemperature" xml:space="preserve"><value>Temperatur</value></data>
+  <data name="BatteryCapacityFormat" xml:space="preserve"><value>{0} von {1} mAh · Schätzwert</value></data>
+  <data name="PercentFormat" xml:space="preserve"><value>{0} %</value></data>
+  <data name="TemperatureFormat" xml:space="preserve"><value>{0} °C</value></data>
+  <data name="DeviceFieldName" xml:space="preserve"><value>Modell</value></data>
+  <data name="DeviceFieldCapacity" xml:space="preserve"><value>Kapazität</value></data>
+  <data name="DeviceFieldChip" xml:space="preserve"><value>Chip</value></data>
+  <data name="DeviceHeaderFormat" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ActionRestart" xml:space="preserve"><value>Neu starten</value></data>
+  <data name="ActionShutdown" xml:space="preserve"><value>Ausschalten</value></data>
+  <data name="RestartConfirm" xml:space="preserve"><value>Gerät jetzt neu starten? Geöffnete Apps werden beendet.</value></data>
+  <data name="ShutdownConfirm" xml:space="preserve"><value>Gerät jetzt ausschalten? Zum Einschalten die Ein-/Aus-Taste gedrückt halten.</value></data>
+  <data name="PowerRestarting" xml:space="preserve"><value>Wird neu gestartet … Das Gerät verbindet sich gleich wieder.</value></data>
+  <data name="PowerShuttingDown" xml:space="preserve"><value>Wird ausgeschaltet …</value></data>
+  <data name="PowerFailed" xml:space="preserve"><value>Das Gerät hat den Befehl nicht angenommen. Schließe es neu an und versuche es erneut.</value></data>
+  <data name="StateRestarting" xml:space="preserve"><value>Startet neu …</value></data>
+  <data name="HintRestarting" xml:space="preserve"><value>Das Gerät startet neu und verbindet sich gleich wieder. Lass das Kabel eingesteckt.</value></data>
+  <data name="PowerNoEffect" xml:space="preserve"><value>Das Gerät hat nicht reagiert. Entsperre es und versuche es erneut.</value></data>
+  <data name="CrashSectionTitle" xml:space="preserve"><value>Absturzberichte</value></data>
+  <data name="DiagnosticsSubtitleFormat" xml:space="preserve"><value>Absturzberichte und Protokolle von {0}</value></data>
+  <data name="DiagnosticsNotReady" xml:space="preserve"><value>Das Gerät kann gerade nicht gelesen werden. Auf der Seite „Gerät“ steht, warum.</value></data>
+  <data name="ActionShowDevice" xml:space="preserve"><value>Zur Geräteseite</value></data>
+  <data name="CrashLoading" xml:space="preserve"><value>Absturzberichte werden gelesen …</value></data>
+  <data name="CrashLoadFailed" xml:space="preserve"><value>Die Absturzberichte konnten nicht gelesen werden.</value></data>
+  <data name="CrashEmpty" xml:space="preserve"><value>Keine Absturzberichte auf dem Gerät. Das ist ein gutes Zeichen.</value></data>
+  <data name="CrashShowSystemLogs" xml:space="preserve"><value>Auch Systemprotokolle anzeigen</value></data>
+  <data name="CrashSummaryFormat" xml:space="preserve"><value>{0} Berichte</value></data>
+  <data name="CrashSummaryHiddenFormat" xml:space="preserve"><value>{0} Berichte · {1} Systemprotokolle ausgeblendet</value></data>
+  <data name="CrashExportAll" xml:space="preserve"><value>Alle exportieren …</value></data>
+  <data name="CrashExportSelectedFormat" xml:space="preserve"><value>{0} exportieren …</value></data>
+  <data name="CrashExporting" xml:space="preserve"><value>Wird exportiert …</value></data>
+  <data name="CrashExportedFormat" xml:space="preserve"><value>{0} Dateien gespeichert in {1}</value></data>
+  <data name="CrashExportFailed" xml:space="preserve"><value>Die Absturzberichte konnten nicht exportiert werden.</value></data>
+  <data name="CrashPickFolderTitle" xml:space="preserve"><value>Ordner für die Absturzberichte wählen</value></data>
+  <data name="ActionOpenFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
+  <data name="ActionDelete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="CrashDeleteConfirm" xml:space="preserve"><value>Die ausgewählten Berichte vom Gerät löschen? Das lässt sich nicht rückgängig machen. Exportiere sie vorher, wenn du sie noch brauchst.</value></data>
+  <data name="CrashDeletedFormat" xml:space="preserve"><value>{0} Berichte gelöscht</value></data>
+  <data name="CrashDeleteFailed" xml:space="preserve"><value>Einige Berichte konnten nicht gelöscht werden.</value></data>
+  <data name="ActionView" xml:space="preserve"><value>Ansehen</value></data>
+  <data name="ActionBack" xml:space="preserve"><value>Zurück</value></data>
+  <data name="CrashViewLoading" xml:space="preserve"><value>Wird geladen …</value></data>
+  <data name="CrashViewFailed" xml:space="preserve"><value>Der Bericht konnte nicht gelesen werden.</value></data>
+  <data name="CrashKindApp" xml:space="preserve"><value>App-Absturz</value></data>
+  <data name="CrashKindPanic" xml:space="preserve"><value>Kernel-Panic</value></data>
+  <data name="CrashKindMemory" xml:space="preserve"><value>Speicher knapp</value></data>
+  <data name="CrashKindResource" xml:space="preserve"><value>Ressourcen-Limit</value></data>
+  <data name="CrashKindOther" xml:space="preserve"><value>Systemprotokoll</value></data>
+  <data name="CrashColumnKind" xml:space="preserve"><value>Art</value></data>
+  <data name="CrashColumnProcess" xml:space="preserve"><value>Prozess</value></data>
+  <data name="CrashColumnTime" xml:space="preserve"><value>Zeitpunkt</value></data>
+  <data name="CrashColumnSize" xml:space="preserve"><value>Größe</value></data>
+  <data name="SizeBytesFormat" xml:space="preserve"><value>{0} B</value></data>
+  <data name="SizeKilobytesFormat" xml:space="preserve"><value>{0} KB</value></data>
+  <data name="SizeMegabytesFormat" xml:space="preserve"><value>{0:0.0} MB</value></data>
+  <data name="LogSectionTitle" xml:space="preserve"><value>Live-Log</value></data>
+  <data name="LogFilterPlaceholder" xml:space="preserve"><value>Nach Prozess oder Text filtern</value></data>
+  <data name="LogOnlyErrors" xml:space="preserve"><value>Nur Fehler</value></data>
+  <data name="LogPause" xml:space="preserve"><value>Pause</value></data>
+  <data name="LogResume" xml:space="preserve"><value>Fortsetzen</value></data>
+  <data name="ActionClear" xml:space="preserve"><value>Leeren</value></data>
+  <data name="LogExport" xml:space="preserve"><value>Exportieren …</value></data>
+  <data name="LogStatusConnecting" xml:space="preserve"><value>Warte auf Einträge …</value></data>
+  <data name="LogStatusRunningFormat" xml:space="preserve"><value>{0} Einträge · {1} angezeigt</value></data>
+  <data name="LogStatusPausedFormat" xml:space="preserve"><value>Pausiert · {0} Einträge, neue werden weiter gesammelt</value></data>
+  <data name="LogInterrupted" xml:space="preserve"><value>Die Verbindung zum Geräteprotokoll wurde unterbrochen.</value></data>
+  <data name="ActionReconnect" xml:space="preserve"><value>Neu verbinden</value></data>
+  <data name="LogNoMatches" xml:space="preserve"><value>Keine Einträge passen zum Filter.</value></data>
+  <data name="LogExportedFormat" xml:space="preserve"><value>{0} Einträge gespeichert in {1}</value></data>
+  <data name="LogExportFailed" xml:space="preserve"><value>Das Protokoll konnte nicht gespeichert werden.</value></data>
+  <data name="LogSaveTitle" xml:space="preserve"><value>Geräteprotokoll speichern</value></data>
+  <data name="LogFileType" xml:space="preserve"><value>Textdatei</value></data>
+  <data name="LogColumnTime" xml:space="preserve"><value>Zeit</value></data>
+  <data name="LogColumnProcess" xml:space="preserve"><value>Prozess</value></data>
+  <data name="LogColumnMessage" xml:space="preserve"><value>Meldung</value></data>
+  <data name="LogHint" xml:space="preserve"><value>Tipp: Mit „Pause“ in Ruhe lesen. Strg+C kopiert die ausgewählten Zeilen.</value></data>
+  <data name="AnalysisTitle" xml:space="preserve"><value>Auf einen Blick</value></data>
+  <data name="AnalysisPanicNote" xml:space="preserve"><value>Das ist ein Hinweis auf die wahrscheinliche Ursache, keine sichere Diagnose.</value></data>
+  <data name="AnalysisSensors" xml:space="preserve"><value>Fehlende Sensoren</value></data>
+  <data name="AnalysisFrames" xml:space="preserve"><value>Absturzstelle (für Entwickler)</value></data>
+  <data name="AnalysisRaw" xml:space="preserve"><value>Rohdaten</value></data>
+  <data name="HintAppBadAccessTitle" xml:space="preserve"><value>Die App hat auf ungültigen Speicher zugegriffen</value></data>
+  <data name="HintAppBadAccessText" xml:space="preserve"><value>Das ist ein Programmfehler in der App, kein Defekt am Gerät. Meist hilft ein Update der App. Passiert es immer wieder, die App neu installieren und den Fehler dem Entwickler melden.</value></data>
+  <data name="HintAppAbortTitle" xml:space="preserve"><value>Die App hat sich selbst beendet</value></data>
+  <data name="HintAppAbortText" xml:space="preserve"><value>Die App ist auf einen Fehler gestoßen, mit dem sie nicht umgehen konnte, und hat sich beendet. Das liegt an der App, nicht am Gerät. App aktualisieren oder neu installieren.</value></data>
+  <data name="HintAppRuntimeErrorTitle" xml:space="preserve"><value>Laufzeitfehler in der App</value></data>
+  <data name="HintAppRuntimeErrorText" xml:space="preserve"><value>Die App hat eine eigene Prüfung nicht bestanden, zum Beispiel einen unerwartet leeren Wert. Das ist ein Programmfehler. App aktualisieren und dem Entwickler melden, falls es bleibt.</value></data>
+  <data name="HintAppWatchdogTitle" xml:space="preserve"><value>Die App hat zu lange nicht reagiert</value></data>
+  <data name="HintAppWatchdogText" xml:space="preserve"><value>iOS beendet Apps, die beim Starten oder Wechseln zu lange hängen (Code 0x8badf00d). Oft steckt eine langsame Netzwerk- oder Speicheroperation dahinter, häufiger bei fast vollem Speicher oder schwachem Netz. Speicher freigeben und App aktualisieren.</value></data>
+  <data name="HintAppBackgroundLockTitle" xml:space="preserve"><value>Im Hintergrund beendet</value></data>
+  <data name="HintAppBackgroundLockText" xml:space="preserve"><value>Die App hat im Hintergrund eine Datei gesperrt gehalten, die iOS freigeben musste (Code 0xdead10cc). Ein Fehler in der App, meist harmlos.</value></data>
+  <data name="HintAppThermalTitle" xml:space="preserve"><value>Wegen Überhitzung beendet</value></data>
+  <data name="HintAppThermalText" xml:space="preserve"><value>iOS hat die App beendet, weil das Gerät zu warm war (Code 0xc00010ff). Abkühlen lassen, Hülle abnehmen, nicht in der Sonne laden. Passiert das oft ohne erkennbaren Grund, den Akku prüfen.</value></data>
+  <data name="HintAppResourceLimitTitle" xml:space="preserve"><value>Zu viel Speicher oder Rechenzeit</value></data>
+  <data name="HintAppResourceLimitText" xml:space="preserve"><value>Die App hat mehr Arbeitsspeicher oder Rechenzeit gebraucht, als iOS ihr erlaubt, und wurde beendet. Meist ein Problem der App; ein Update kann helfen.</value></data>
+  <data name="HintAppGenericTitle" xml:space="preserve"><value>Die App ist abgestürzt</value></data>
+  <data name="HintAppGenericText" xml:space="preserve"><value>Die Details unten zeigen, wo. Das liegt fast immer an der App, nicht am Gerät. App aktualisieren oder neu installieren.</value></data>
+  <data name="HintMemoryAppLimitTitle" xml:space="preserve"><value>Ein Prozess hat sein Speicherlimit überschritten</value></data>
+  <data name="HintMemoryAppLimitText" xml:space="preserve"><value>iOS hat einen einzelnen Prozess beendet, weil er mehr Arbeitsspeicher wollte als erlaubt. Das ist normal und kein Defekt. Erst wenn dieselbe App oft betroffen ist, lohnt ein Update oder eine Neuinstallation.</value></data>
+  <data name="HintMemorySystemPressureTitle" xml:space="preserve"><value>Arbeitsspeicher wurde knapp</value></data>
+  <data name="HintMemorySystemPressureText" xml:space="preserve"><value>iOS hat Apps im Hintergrund beendet, um Speicher frei zu machen. Das ist normal, vor allem mit vielen offenen Apps oder Spielen. Auffällig sind nur sehr viele Berichte in kurzer Zeit.</value></data>
+  <data name="HintResourceBackgroundTitle" xml:space="preserve"><value>Ein Prozess hat ein Ressourcen-Limit überschritten</value></data>
+  <data name="HintResourceBackgroundText" xml:space="preserve"><value>Ein Prozess hat zum Beispiel viele Daten geschrieben oder lange gerechnet. iOS hält das meist nur fest (siehe „Maßnahme“). Das ist kein Hinweis auf einen Defekt.</value></data>
+  <data name="HintPanicMissingSensorsTitle" xml:space="preserve"><value>Neustart, weil Sensoren fehlen</value></data>
+  <data name="HintPanicMissingSensorsText" xml:space="preserve"><value>Das Gerät hat neu gestartet, weil es Sensoren nicht erreicht hat. iOS prüft sie regelmäßig und startet nach etwa drei Minuten neu, wenn einer fehlt. Häufige Ursache: ein defektes, falsches oder lose sitzendes Flexkabel, oft nach einer Reparatur, einem Sturz oder Feuchtigkeit. Welches Bauteil genau betroffen ist, hängt vom Modell ab.</value></data>
+  <data name="HintPanicWatchdogTitle" xml:space="preserve"><value>Neustart, weil das System hing</value></data>
+  <data name="HintPanicWatchdogText" xml:space="preserve"><value>Ein wichtiger Systemdienst hat nicht mehr reagiert, deshalb hat iOS neu gestartet. Einmal ist kein Grund zur Sorge. Wiederholt es sich mit demselben Dienst (siehe „Auslöser“), kann ein Bauteil dahinterstecken: iOS aktualisieren oder neu aufsetzen und bei Bedarf einen Fachbetrieb fragen.</value></data>
+  <data name="HintPanicThermalTitle" xml:space="preserve"><value>Neustart wegen Temperatur</value></data>
+  <data name="HintPanicThermalText" xml:space="preserve"><value>Die Temperaturüberwachung hat einen Neustart ausgelöst. Mögliche Ursachen: Überhitzung, ein defekter Temperaturfühler oder ein Problem mit dem Akku.</value></data>
+  <data name="HintPanicStorageTitle" xml:space="preserve"><value>Neustart wegen des Speichers</value></data>
+  <data name="HintPanicStorageText" xml:space="preserve"><value>Der Speicher-Controller (NAND) hat einen Fehler gemeldet. Einmal kann das vorkommen. Startet das Gerät öfter mit dieser Meldung neu: Backup machen und das Gerät prüfen lassen.</value></data>
+  <data name="HintPanicSecureEnclaveTitle" xml:space="preserve"><value>Neustart durch die Secure Enclave</value></data>
+  <data name="HintPanicSecureEnclaveText" xml:space="preserve"><value>Der Sicherheitschip (zuständig für Face ID, Touch ID und Verschlüsselung) hat einen Fehler gemeldet. Begann das nach einer Reparatur, kann ein getauschtes Bauteil die Ursache sein.</value></data>
+  <data name="HintPanicWifiTitle" xml:space="preserve"><value>Neustart durch das WLAN-Modul</value></data>
+  <data name="HintPanicWifiText" xml:space="preserve"><value>Der WLAN-/Bluetooth-Chip hat einen Fehler gemeldet. Passiert das öfter: iOS aktualisieren und die Netzwerkeinstellungen zurücksetzen. Bleibt es, kann der Chip defekt sein.</value></data>
+  <data name="HintPanicBasebandTitle" xml:space="preserve"><value>Neustart durch das Mobilfunkmodul</value></data>
+  <data name="HintPanicBasebandText" xml:space="preserve"><value>Das Modem (Baseband) hat einen Fehler gemeldet. Passiert das öfter: iOS aktualisieren und die SIM prüfen. Bleibt es, kann das Modem defekt sein.</value></data>
+  <data name="HintPanicGenericTitle" xml:space="preserve"><value>Unerwarteter Neustart (Kernel-Panic)</value></data>
+  <data name="HintPanicGenericText" xml:space="preserve"><value>Das System ist auf einen schweren Fehler gestoßen und hat neu gestartet. Einzelne Panics kommen vor. Häufen sie sich, hilft die Meldung unten weiter oder ein Fachbetrieb.</value></data>
+  <data name="FactProcess" xml:space="preserve"><value>Prozess</value></data>
+  <data name="FactBundleId" xml:space="preserve"><value>Bundle-ID</value></data>
+  <data name="FactAppVersion" xml:space="preserve"><value>App-Version</value></data>
+  <data name="FactOsVersion" xml:space="preserve"><value>iOS-Version</value></data>
+  <data name="FactModel" xml:space="preserve"><value>Modell</value></data>
+  <data name="FactException" xml:space="preserve"><value>Ausnahme</value></data>
+  <data name="FactTermination" xml:space="preserve"><value>Beendigung</value></data>
+  <data name="FactKilledProcess" xml:space="preserve"><value>Beendeter Prozess</value></data>
+  <data name="FactKillReason" xml:space="preserve"><value>Grund</value></data>
+  <data name="FactMemoryUsed" xml:space="preserve"><value>Speicherbedarf</value></data>
+  <data name="FactLargestProcess" xml:space="preserve"><value>Größter Prozess</value></data>
+  <data name="FactEvent" xml:space="preserve"><value>Ereignis</value></data>
+  <data name="FactAction" xml:space="preserve"><value>Maßnahme</value></data>
+  <data name="FactUsage" xml:space="preserve"><value>Verbrauch</value></data>
+  <data name="FactPanicTask" xml:space="preserve"><value>Auslöser</value></data>
+  <data name="FactMissingSensors" xml:space="preserve"><value>Fehlende Sensoren</value></data>
+  <data name="FactPanicMessage" xml:space="preserve"><value>Meldung</value></data>
+  <data name="SensorMicrophone" xml:space="preserve"><value>Mikrofon</value></data>
+  <data name="SensorBarometer" xml:space="preserve"><value>Luftdrucksensor (Barometer)</value></data>
+  <data name="SensorBattery" xml:space="preserve"><value>Akku (Temperaturfühler)</value></data>
+  <data name="SensorUnknown" xml:space="preserve"><value>Nicht zugeordnet</value></data>
+  <data name="HealthSectionTitle" xml:space="preserve"><value>Letzte 30 Tage</value></data>
+  <data name="HealthCountsFormat" xml:space="preserve"><value>{0} App-Abstürze · {1} Kernel-Panics · {2}× Speicher knapp · {3} Ressourcen-Limits</value></data>
+  <data name="HealthGoodTitle" xml:space="preserve"><value>Keine unerwarteten Neustarts</value></data>
+  <data name="HealthGoodText" xml:space="preserve"><value>In den letzten 30 Tagen gab es keine Kernel-Panic. App-Abstürze und Speicherwarnungen sind normal und kein Hinweis auf einen Hardwaredefekt.</value></data>
+  <data name="HealthNoticeTitleFormat" xml:space="preserve"><value>Kernel-Panics in den letzten 30 Tagen: {0}</value></data>
+  <data name="HealthNoticeText" xml:space="preserve"><value>Einzelne Panics kommen vor und sind meist kein Grund zur Sorge. Öffne einen Bericht, um die Ursache zu sehen.</value></data>
+  <data name="HealthProblemTitleFormat" xml:space="preserve"><value>{0} Neustarts mit derselben Ursache</value></data>
+  <data name="HealthProblemTextFormat" xml:space="preserve"><value>Ursache laut Berichten: {0}. Wiederholte Neustarts mit derselben Ursache sprechen für ein Hardwareproblem. Öffne einen der Berichte für Details.</value></data>
+  <data name="HealthChecking" xml:space="preserve"><value>Ursachen der letzten Neustarts werden geprüft …</value></data>
+  <data name="HealthCaveat" xml:space="preserve"><value>Grundlage sind die Berichte, die noch auf dem Gerät liegen. iOS löscht ältere, und eine Synchronisierung mit einem Computer entfernt sie vom Gerät.</value></data>
+  <data name="SettingsGeneral" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="SettingsLanguage" xml:space="preserve"><value>Sprache</value></data>
+  <data name="SettingsLanguageSystemFormat" xml:space="preserve"><value>Wie Windows ({0})</value></data>
+  <data name="SettingsRestartHint" xml:space="preserve"><value>Wird nach einem Neustart wirksam.</value></data>
+  <data name="SettingsRestartNow" xml:space="preserve"><value>Jetzt neu starten</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Erscheinungsbild</value></data>
+  <data name="SettingsThemeSystem" xml:space="preserve"><value>Wie Windows</value></data>
+  <data name="SettingsThemeLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="SettingsThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="SettingsExpert" xml:space="preserve"><value>Erweitert</value></data>
+  <data name="SettingsExpertMode" xml:space="preserve"><value>Expertenmodus</value></data>
+  <data name="SettingsExpertModeText" xml:space="preserve"><value>Zeigt technische Details, die nur bei der Fehlersuche helfen, zum Beispiel Prozess-IDs im Live-Log.</value></data>
+  <data name="SettingsSupport" xml:space="preserve"><value>Support</value></data>
+  <data name="SettingsSupportText" xml:space="preserve"><value>Wenn etwas nicht funktioniert, exportiere die Protokolle der App und hänge die ZIP-Datei an deine Support-Anfrage. Seriennummer, IMEI und Geräte-ID werden nie in diese Protokolle geschrieben.</value></data>
+  <data name="SettingsExportLogs" xml:space="preserve"><value>Protokolle exportieren …</value></data>
+  <data name="SettingsOpenLogFolder" xml:space="preserve"><value>Protokollordner öffnen</value></data>
+  <data name="SettingsLogsExportedFormat" xml:space="preserve"><value>Gespeichert als {0}.</value></data>
+  <data name="SettingsLogsExportFailed" xml:space="preserve"><value>Die Protokolle konnten nicht gespeichert werden.</value></data>
+  <data name="SettingsZipFileType" xml:space="preserve"><value>ZIP-Archiv</value></data>
+  <data name="SettingsAbout" xml:space="preserve"><value>Über</value></data>
+  <data name="SettingsVersionFormat" xml:space="preserve"><value>iDevice Studio {0}</value></data>
+  <data name="SettingsAboutText" xml:space="preserve"><value>Kostenlos, quelloffen (GNU GPL v3) und auf Basis des Open-Source-Projekts libimobiledevice. Kein Angebot von Apple.</value></data>
+  <data name="SettingsLicenses" xml:space="preserve"><value>Lizenzen von Drittanbietern</value></data>
+  <data name="SettingsAppLicense" xml:space="preserve"><value>Lizenz (GPL-3.0)</value></data>
+  <data name="SettingsSourceCode" xml:space="preserve"><value>Quellcode</value></data>
+  <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Datenordner öffnen</value></data>
+  <data name="DriverSetupCaption" xml:space="preserve"><value>Gerätetreiber</value></data>
+  <data name="DriverCheckingTitle" xml:space="preserve"><value>Gerätetreiber wird geprüft …</value></data>
+  <data name="DriverReadyTitle" xml:space="preserve"><value>Bereit</value></data>
+  <data name="DriverReadyVersionFormat" xml:space="preserve"><value>Bereit · Apple Mobile Device Support {0}</value></data>
+  <data name="DriverMissingTitle" xml:space="preserve"><value>Apples Gerätetreiber fehlt</value></data>
+  <data name="DriverMissingText" xml:space="preserve"><value>Windows braucht Apple Mobile Device Support, um mit iPhone und iPad zu sprechen. Ohne ihn erscheint hier kein Gerät.</value></data>
+  <data name="DriverMissingSource" xml:space="preserve"><value>Wird direkt von Apple geladen (ca. 40 MB) und nur installiert, wenn Apples Signatur stimmt. Windows fragt nach Administratorrechten.</value></data>
+  <data name="DriverInstall" xml:space="preserve"><value>Treiber installieren</value></data>
+  <data name="DriverLater" xml:space="preserve"><value>Später</value></data>
+  <data name="DriverServiceTitle" xml:space="preserve"><value>Apples Gerätedienst läuft nicht</value></data>
+  <data name="DriverServiceText" xml:space="preserve"><value>Apple Mobile Device Support ist installiert, aber der Dienst ist gestoppt oder antwortet nicht. Ein Neustart des Dienstes hilft meistens. Windows fragt nach Administratorrechten.</value></data>
+  <data name="DriverRepair" xml:space="preserve"><value>Dienst neu starten</value></data>
+  <data name="DriverCheckAgain" xml:space="preserve"><value>Erneut prüfen</value></data>
+  <data name="DriverWorkingTitle" xml:space="preserve"><value>Gerätetreiber wird eingerichtet</value></data>
+  <data name="DriverWorkingText" xml:space="preserve"><value>Das dauert ein bis zwei Minuten. Die App kann offen bleiben.</value></data>
+  <data name="DriverStepResolve" xml:space="preserve"><value>Aktuelle Version bei Apple wird gesucht …</value></data>
+  <data name="DriverStepDownloadFormat" xml:space="preserve"><value>Wird geladen … {0:0.0} von {1:0.0} MB</value></data>
+  <data name="DriverStepConfirm" xml:space="preserve"><value>Bitte bestätige die Windows-Abfrage nach Administratorrechten …</value></data>
+  <data name="DriverStepStarting" xml:space="preserve"><value>Warte, bis der Dienst gestartet ist …</value></data>
+  <data name="DriverRebootTitle" xml:space="preserve"><value>Windows neu starten, um abzuschließen</value></data>
+  <data name="DriverRebootText" xml:space="preserve"><value>Der Treiber ist installiert, Windows braucht aber einen Neustart, bevor er funktioniert.</value></data>
+  <data name="DriverFailedTitle" xml:space="preserve"><value>Der Treiber konnte nicht eingerichtet werden</value></data>
+  <data name="DriverFailedText" xml:space="preserve"><value>An deinem Computer wurde nichts geändert, oder die Installation wurde zurückgenommen.</value></data>
+  <data name="DriverFailedSignature" xml:space="preserve"><value>Die geladene Datei hat die Prüfung (Größe oder Apple-Signatur) nicht bestanden und wurde gelöscht. Sie wurde nicht installiert.</value></data>
+  <data name="DriverFailedGeneric" xml:space="preserve"><value>Beim Einrichten ist etwas schiefgegangen. Versuche es erneut oder nutze unten Apples eigene App.</value></data>
+  <data name="DriverFailedCodeFormat" xml:space="preserve"><value>Windows Installer meldet Fehler {0}.</value></data>
+  <data name="DriverCancelled" xml:space="preserve"><value>Abgebrochen. Es wurde nichts geändert.</value></data>
+  <data name="DriverAnotherInstall" xml:space="preserve"><value>Gerade läuft eine andere Installation. Warte, bis sie fertig ist, und versuche es dann erneut.</value></data>
+  <data name="DriverRepairDidNotHelp" xml:space="preserve"><value>Der Dienst antwortet weiterhin nicht. Oft hilft ein Neustart von Windows.</value></data>
+  <data name="DriverRetry" xml:space="preserve"><value>Erneut versuchen</value></data>
+  <data name="DriverFallbackText" xml:space="preserve"><value>Alternativ kannst du Apples App „Apple Devices“ aus dem Microsoft Store installieren. Sie bringt ebenfalls Apples Gerätetreiber mit.</value></data>
+  <data name="DriverOpenStore" xml:space="preserve"><value>Microsoft Store öffnen</value></data>
+  <data name="DriverOpenLog" xml:space="preserve"><value>Installationsprotokoll öffnen</value></data>
+  <data name="SettingsDriver" xml:space="preserve"><value>Gerätetreiber</value></data>
+  <data name="SettingsDriverSetup" xml:space="preserve"><value>Prüfen und einrichten …</value></data>
+  <data name="ErrorHintDeviceLocked" xml:space="preserve"><value>Entsperre das Gerät und versuche es erneut.</value></data>
+  <data name="ErrorHintNotTrusted" xml:space="preserve"><value>Das Gerät vertraut diesem Computer noch nicht. Entsperre es und tippe auf „Vertrauen“ (Seite „Gerät“).</value></data>
+  <data name="ErrorHintDeviceDisconnected" xml:space="preserve"><value>Das Gerät ist nicht mehr verbunden. Prüfe das Kabel und warte, bis es wieder erscheint.</value></data>
+  <data name="ErrorHintDeviceCommunication" xml:space="preserve"><value>Das Gerät hat nicht wie erwartet geantwortet. Stecke es ab und wieder an und versuche es erneut.</value></data>
+  <data name="ErrorHintNetwork" xml:space="preserve"><value>Der Server war nicht erreichbar. Prüfe die Internetverbindung und versuche es erneut.</value></data>
+  <data name="ErrorHintCertificate" xml:space="preserve"><value>Die sichere Verbindung wurde abgelehnt. Prüfe, ob Datum und Uhrzeit dieses PCs stimmen.</value></data>
+  <data name="ErrorHintDiskFull" xml:space="preserve"><value>Auf dem Laufwerk ist nicht genug Platz frei. Schaffe Platz oder wähle einen anderen Ordner.</value></data>
+  <data name="ErrorHintNoAccess" xml:space="preserve"><value>Dort fehlt die Schreibberechtigung. Wähle einen anderen Ordner, zum Beispiel „Dokumente“.</value></data>
+  <data name="ErrorHintFileInUse" xml:space="preserve"><value>Ein anderes Programm hat die Datei geöffnet. Schließe es und versuche es erneut.</value></data>
+  <data name="DriverFailedDownload" xml:space="preserve"><value>Der Treiber konnte nicht von Apple geladen werden.</value></data>
+  <data name="SettingsUpdates" xml:space="preserve"><value>Updates</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Updates gibt es nur in der installierten Version.</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Suche nach Updates …</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>Du hast die neueste Version.</value></data>
+  <data name="UpdateAvailableFormat" xml:space="preserve"><value>Version {0} ist verfügbar.</value></data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve"><value>Version {0} wird geladen … {1} %</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>Das Update ist bereit. Es wird beim Neustart der App installiert.</value></data>
+  <data name="UpdateFailedShort" xml:space="preserve"><value>Der letzte Update-Versuch ist fehlgeschlagen.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Die Suche nach Updates ist fehlgeschlagen.</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>Das Update konnte nicht geladen werden.</value></data>
+  <data name="UpdateSignatureFailed" xml:space="preserve"><value>Das Update hat die Signaturprüfung nicht bestanden und wurde nicht installiert. Bitte melde uns das.</value></data>
+  <data name="UpdateCheck" xml:space="preserve"><value>Nach Updates suchen</value></data>
+  <data name="UpdateDownload" xml:space="preserve"><value>Update laden</value></data>
+  <data name="UpdateRestart" xml:space="preserve"><value>Neu starten und installieren</value></data>
+  <data name="UpdateSourceHint" xml:space="preserve"><value>Updates kommen von GitHub (cjrlabs/iDeviceStudio-OSS) und werden nur installiert, wenn sie unsere Signatur tragen.</value></data>
+  <data name="UpdateSidebarHint" xml:space="preserve"><value>Update verfügbar</value></data>
+  <data name="BatteryNeedsUnlock" xml:space="preserve"><value>Entsperre das Gerät einmal, dann erscheinen hier Ladezyklen, Kapazität und Temperatur von selbst.</value></data>
+  <data name="LogStartFailed" xml:space="preserve"><value>Das Geräteprotokoll konnte nicht gestartet werden.</value></data>
+  <data name="StateRecovery" xml:space="preserve"><value>Wiederherstellungsmodus</value></data>
+  <data name="StateDfu" xml:space="preserve"><value>DFU-Modus</value></data>
+  <data name="DeviceModeSubtitleFormat" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="HintRecovery" xml:space="preserve"><value>Das Gerät ist im Wiederherstellungsmodus und zeigt „Mit Computer verbinden“. Auf dem Gerät wurde nichts verändert. Starte es normal, um es wieder zu benutzen.</value></data>
+  <data name="HintDfu" xml:space="preserve"><value>Das Gerät ist im DFU-Modus (schwarzer Bildschirm). Den DFU-Modus verlässt es nur über das Gerät selbst: Erzwinge einen Neustart mit der Tastenkombination für dieses Modell.</value></data>
+  <data name="ActionEnterRecovery" xml:space="preserve"><value>Wiederherstellungsmodus</value></data>
+  <data name="EnterRecoveryConfirm" xml:space="preserve"><value>Gerät in den Wiederherstellungsmodus neu starten? Es wird nichts gelöscht. Du kannst es danach hier wieder normal starten.</value></data>
+  <data name="PowerEnteringRecovery" xml:space="preserve"><value>Wechselt in den Wiederherstellungsmodus … Das kann bis zu einer Minute dauern.</value></data>
+  <data name="StateEnteringRecovery" xml:space="preserve"><value>Wechselt in den Wiederherstellungsmodus …</value></data>
+  <data name="HintEnteringRecovery" xml:space="preserve"><value>Das Gerät startet in den Wiederherstellungsmodus neu. Das kann bis zu einer Minute dauern. Lass das Kabel eingesteckt.</value></data>
+  <data name="ActionExitRecovery" xml:space="preserve"><value>Normal starten</value></data>
+  <data name="PowerExitingRecovery" xml:space="preserve"><value>Startet normal …</value></data>
+  <data name="ExitRecoveryFailed" xml:space="preserve"><value>Das Gerät konnte nicht normal gestartet werden. Stecke es ab und wieder an und versuche es noch einmal.</value></data>
+  <data name="FirmwareSubtitle" xml:space="preserve"><value>Welche Versionen Apple gerade signiert, also installiert werden können.</value></data>
+  <data name="FirmwareModelLabel" xml:space="preserve"><value>Modell</value></data>
+  <data name="FirmwareUseConnected" xml:space="preserve"><value>Angeschlossenes Gerät verwenden</value></data>
+  <data name="FirmwareShowAll" xml:space="preserve"><value>Alle Versionen anzeigen</value></data>
+  <data name="FirmwareLoading" xml:space="preserve"><value>Versionen werden geladen …</value></data>
+  <data name="FirmwareLoadFailed" xml:space="preserve"><value>Die Versionen konnten nicht geladen werden.</value></data>
+  <data name="FirmwareNoSigned" xml:space="preserve"><value>Für dieses Modell signiert Apple gerade keine Version.</value></data>
+  <data name="FirmwareNoModel" xml:space="preserve"><value>Schließe ein Gerät an oder wähle ein Modell.</value></data>
+  <data name="FirmwareStatusSigned" xml:space="preserve"><value>Signiert</value></data>
+  <data name="FirmwareStatusNotSigned" xml:space="preserve"><value>Nicht signiert</value></data>
+  <data name="FirmwareStatusChecking" xml:space="preserve"><value>Wird bei Apple geprüft …</value></data>
+  <data name="FirmwareStatusUnconfirmed" xml:space="preserve"><value>Laut ipsw.me signiert</value></data>
+  <data name="FirmwareStatusUnconfirmedHint" xml:space="preserve"><value>Apple war nicht erreichbar. Versuche es später noch einmal.</value></data>
+  <data name="FirmwareSignedHint" xml:space="preserve"><value>Installieren lassen sich nur signierte Versionen. Eine ältere Version signiert Apple meist nur noch wenige Wochen nach einem Update.</value></data>
+  <data name="FirmwareSource" xml:space="preserve"><value>Versionsliste: ipsw.me · Signaturstatus: Apple</value></data>
+  <data name="FirmwareVersionFormat" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="FirmwareReleasedFormat" xml:space="preserve"><value>Veröffentlicht am {0:d}</value></data>
+  <data name="FirmwareSizeFormat" xml:space="preserve"><value>{0} GB</value></data>
+  <data name="FirmwareDownload" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="FirmwareResume" xml:space="preserve"><value>Download fortsetzen</value></data>
+  <data name="FirmwareDownloaded" xml:space="preserve"><value>Heruntergeladen</value></data>
+  <data name="FirmwareShowInFolder" xml:space="preserve"><value>Im Ordner zeigen</value></data>
+  <data name="FirmwareDeleteConfirm" xml:space="preserve"><value>Die heruntergeladene Datei löschen? Du kannst sie jederzeit erneut laden.</value></data>
+  <data name="FirmwareProgressFormat" xml:space="preserve"><value>{0} von {1} · {2}/s</value></data>
+  <data name="FirmwareMinutesLeftFormat" xml:space="preserve"><value>noch etwa {0} Min.</value></data>
+  <data name="FirmwareVerifyingFormat" xml:space="preserve"><value>Datei wird geprüft … {0:0} %</value></data>
+  <data name="FirmwarePartialFormat" xml:space="preserve"><value>{0} von {1} bereits geladen</value></data>
+  <data name="FirmwareDownloadFailed" xml:space="preserve"><value>Der Download ist fehlgeschlagen. Beim Fortsetzen geht es dort weiter, wo er aufgehört hat.</value></data>
+  <data name="FirmwareDownloadCorrupt" xml:space="preserve"><value>Die Datei stimmt nicht mit Apples Prüfsumme überein und wurde gelöscht. Lade sie erneut herunter.</value></data>
+  <data name="FirmwareDeleteFailed" xml:space="preserve"><value>Die Datei konnte nicht gelöscht werden.</value></data>
+  <data name="SettingsFirmware" xml:space="preserve"><value>Firmware</value></data>
+  <data name="SettingsFirmwareFolder" xml:space="preserve"><value>Ordner für IPSW-Dateien</value></data>
+  <data name="SettingsFirmwareFolderHint" xml:space="preserve"><value>Jede Datei ist 3–10 GB groß. Bereits geladene Dateien bleiben beim Wechsel im alten Ordner.</value></data>
+  <data name="SettingsChangeFolder" xml:space="preserve"><value>Ändern …</value></data>
+  <data name="SettingsUseDefaultFolder" xml:space="preserve"><value>Standard verwenden</value></data>
+  <data name="SettingsPickFolderTitle" xml:space="preserve"><value>Ordner wählen</value></data>
+  <data name="StateRestoring" xml:space="preserve"><value>Wird wiederhergestellt</value></data>
+  <data name="HintRestoring" xml:space="preserve"><value>iOS wird installiert. Trenne das Gerät nicht, bis es neu startet.</value></data>
+  <data name="FirmwareInstall" xml:space="preserve"><value>Installieren …</value></data>
+  <data name="RestoreTargetFormat" xml:space="preserve"><value>iOS {0} ({1})</value></data>
+  <data name="RestoreCurrentFormat" xml:space="preserve"><value>aktuell iOS {0}</value></data>
+  <data name="RestoreExitCodeFormat" xml:space="preserve"><value>idevicerestore wurde mit Code {0} beendet.</value></data>
+  <data name="RestoreKeepData" xml:space="preserve"><value>Daten behalten (Update)</value></data>
+  <data name="RestoreKeepDataHint" xml:space="preserve"><value>Installiert iOS und behält Apps, Fotos und Einstellungen.</value></data>
+  <data name="RestoreErase" xml:space="preserve"><value>Alle Daten löschen</value></data>
+  <data name="RestoreEraseHint" xml:space="preserve"><value>Installiert iOS und löscht alles auf dem Gerät. Es startet danach wie neu.</value></data>
+  <data name="RestoreDowngradeHint" xml:space="preserve"><value>Diese Version ist älter als die installierte. Zurück geht es nur mit Löschen.</value></data>
+  <data name="RestoreFindMyLabel" xml:space="preserve"><value>Wo ist?</value></data>
+  <data name="RestoreFindMyOn" xml:space="preserve"><value>An. Nach dem Löschen fragt das Gerät nach der Apple-ID, mit der es verknüpft ist (Aktivierungssperre). Stelle sicher, dass du sie kennst.</value></data>
+  <data name="RestoreFindMyOff" xml:space="preserve"><value>Aus. Das Gerät lässt sich danach mit jeder Apple-ID einrichten.</value></data>
+  <data name="RestoreFindMyUnknown" xml:space="preserve"><value>Unbekannt: Diese iOS-Version bzw. dieser Modus meldet es nicht. Ist „Wo ist?“ an, fragt das Gerät nach dem Löschen nach seiner Apple-ID.</value></data>
+  <data name="RestoreEraseConfirm" xml:space="preserve"><value>Mir ist klar, dass alle Daten auf diesem Gerät gelöscht werden.</value></data>
+  <data name="RestoreDurationHint" xml:space="preserve"><value>Lass das Gerät angeschlossen und den Computer wach. Es dauert etwa 10 Minuten.</value></data>
+  <data name="RestoreStartUpdate" xml:space="preserve"><value>Installieren</value></data>
+  <data name="RestoreStartErase" xml:space="preserve"><value>Löschen und installieren</value></data>
+  <data name="RestoreStagePreparing" xml:space="preserve"><value>Wird vorbereitet …</value></data>
+  <data name="RestoreStageEnteringRecovery" xml:space="preserve"><value>Gerät startet im Recovery-Modus neu … Das kann einige Minuten dauern.</value></data>
+  <data name="RestoreStageStarting" xml:space="preserve"><value>Installation wird gestartet …</value></data>
+  <data name="RestoreStageCopying" xml:space="preserve"><value>iOS wird auf das Gerät kopiert …</value></data>
+  <data name="RestoreStageVerifying" xml:space="preserve"><value>Installation wird geprüft …</value></data>
+  <data name="RestoreStageFirmware" xml:space="preserve"><value>Firmware wird aktualisiert …</value></data>
+  <data name="RestoreDontDisconnect" xml:space="preserve"><value>Trenne das Gerät nicht. Es startet mehrmals neu.</value></data>
+  <data name="RestoreSucceededTitle" xml:space="preserve"><value>Fertig</value></data>
+  <data name="RestoreSucceededUpdate" xml:space="preserve"><value>iOS wurde installiert. Das Gerät startet mit deinen Daten neu.</value></data>
+  <data name="RestoreSucceededErase" xml:space="preserve"><value>iOS wurde installiert. Das Gerät startet neu und kann wie neu eingerichtet werden.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>iOS konnte nicht installiert werden.</value></data>
+  <data name="RestoreFailedHint" xml:space="preserve"><value>Zeigt das Gerät jetzt „Mit Computer verbinden“, starte die Installation in der Versionsliste erneut.</value></data>
+  <data name="RestoreNoEcid" xml:space="preserve"><value>Das Gerät hat seine Chip-ID nicht gemeldet.</value></data>
+  <data name="RestoreRecoveryTimeout" xml:space="preserve"><value>Das Gerät ist nicht innerhalb von 5 Minuten im Recovery-Modus aufgetaucht.</value></data>
+  <data name="RestoreLogEnteringRecovery" xml:space="preserve"><value>[iDevice Studio] Gerät startet im Recovery-Modus neu …</value></data>
+  <data name="RestoreLogInRecovery" xml:space="preserve"><value>[iDevice Studio] Das Gerät ist im Recovery-Modus.</value></data>
+  <data name="RestoreStepFormat" xml:space="preserve"><value>Schritt {0} von 4</value></data>
+  <data name="RestoreElapsedFormat" xml:space="preserve"><value>Läuft seit {0}</value></data>
+  <data name="RestoreNoProgressHint" xml:space="preserve"><value>Läuft noch. Dieser Teil meldet keinen Fortschritt und kann einige Minuten dauern.</value></data>
+  <data name="BlobsTitle" xml:space="preserve"><value>SHSH-Blobs</value></data>
+  <data name="BlobsText" xml:space="preserve"><value>Sichert Apples Signatur für die gerade signierten Versionen, für dieses Gerät. Damit lässt sich eine Version unter Umständen auch noch installieren, wenn Apple sie nicht mehr signiert (futurerestore, nur eigene Geräte). Dabei wird die Chip-ID (ECID) des Geräts an Apple gesendet.</value></data>
+  <data name="BlobsSave" xml:space="preserve"><value>Blobs sichern</value></data>
+  <data name="BlobsSaving" xml:space="preserve"><value>Apple wird gefragt …</value></data>
+  <data name="BlobsFailed" xml:space="preserve"><value>Die Blobs konnten nicht gesichert werden.</value></data>
+  <data name="BlobSaved" xml:space="preserve"><value>Gesichert</value></data>
+  <data name="BlobNotSigned" xml:space="preserve"><value>Nicht signiert</value></data>
+  <data name="BlobNotSupported" xml:space="preserve"><value>Für diesen Build nicht möglich</value></data>
+  <data name="BlobFailed" xml:space="preserve"><value>Fehlgeschlagen, später erneut versuchen</value></data>
+  <data name="ActionDfuGuide" xml:space="preserve"><value>DFU-Modus …</value></data>
+  <data name="ActionStart" xml:space="preserve"><value>Starten</value></data>
+  <data name="ActionDone" xml:space="preserve"><value>Fertig</value></data>
+  <data name="DfuTitle" xml:space="preserve"><value>DFU-Modus aktivieren</value></data>
+  <data name="DfuIntro" xml:space="preserve"><value>DFU ist der tiefste Wiederherstellungsmodus. Er hilft, wenn ein Gerät nicht startet oder sich aus dem Wiederherstellungsmodus nicht wiederherstellen lässt. Dabei wird nichts gelöscht, und der Bildschirm bleibt schwarz. Die App beobachtet das Gerät und sagt dir, wann du loslassen sollst, du musst also nicht mitzählen.</value></data>
+  <data name="DfuChooseLayout" xml:space="preserve"><value>Welche Tasten hat das Gerät?</value></data>
+  <data name="DfuLayoutHomeButton" xml:space="preserve"><value>Home-Taste (iPhone 6s und älter, iPod touch, iPad mit Home-Taste)</value></data>
+  <data name="DfuLayoutVolumeDown" xml:space="preserve"><value>iPhone 7 oder 7 Plus</value></data>
+  <data name="DfuLayoutSideButton" xml:space="preserve"><value>iPhone 8 oder neuer, iPhone SE (ab 2. Generation)</value></data>
+  <data name="DfuLayoutTopButton" xml:space="preserve"><value>iPad ohne Home-Taste</value></data>
+  <data name="DfuOverviewConnect" xml:space="preserve"><value>Gerät mit dem Kabel verbinden und dieses Fenster im Blick behalten.</value></data>
+  <data name="DfuGetReady" xml:space="preserve"><value>Mach dich bereit und leg die Finger auf die Tasten.</value></data>
+  <data name="DfuStepHoldBoth" xml:space="preserve"><value>{0} und {1} gleichzeitig gedrückt halten, bis der Bildschirm schwarz wird.</value></data>
+  <data name="DfuStepKeepSecond" xml:space="preserve"><value>{1} weiter gedrückt halten, bis die App den DFU-Modus meldet. Der Bildschirm bleibt schwarz.</value></data>
+  <data name="DfuStepTaps" xml:space="preserve"><value>Lauter-Taste und Leiser-Taste schnell nacheinander kurz drücken. Sofort danach die {0} gedrückt halten, bis der Bildschirm schwarz wird (etwa 10 s).</value></data>
+  <data name="DfuStepTapsTablet" xml:space="preserve"><value>Die Lautstärketaste nahe der oberen Taste und dann die weiter entfernte schnell nacheinander kurz drücken. Sofort danach die obere Taste gedrückt halten, bis der Bildschirm schwarz wird (etwa 10 s).</value></data>
+  <data name="DfuStepHoldPowerVolume" xml:space="preserve"><value>{0} weiter halten und zusätzlich die {1} gedrückt halten.</value></data>
+  <data name="DfuStepKeepVolume" xml:space="preserve"><value>{1} weiter gedrückt halten, bis die App den DFU-Modus meldet. Der Bildschirm bleibt schwarz.</value></data>
+  <data name="DfuReleaseNow" xml:space="preserve"><value>Jetzt die {0} loslassen.</value></data>
+  <data name="DfuSecondsFormat" xml:space="preserve"><value>{0} s</value></data>
+  <data name="DfuStepFormat" xml:space="preserve"><value>Schritt {0} von {1}</value></data>
+  <data name="DfuButtonPower" xml:space="preserve"><value>Ein/Aus-Taste</value></data>
+  <data name="DfuButtonSide" xml:space="preserve"><value>Seitentaste</value></data>
+  <data name="DfuButtonTop" xml:space="preserve"><value>obere Taste</value></data>
+  <data name="DfuButtonHome" xml:space="preserve"><value>Home-Taste</value></data>
+  <data name="DfuButtonVolumeDown" xml:space="preserve"><value>Leiser-Taste</value></data>
+  <data name="DfuButtonVolumeFar" xml:space="preserve"><value>Lautstärketaste, die am weitesten von der oberen Taste entfernt ist</value></data>
+  <data name="DfuSucceeded" xml:space="preserve"><value>DFU-Modus erkannt. Du kannst jetzt loslassen. Der schwarze Bildschirm ist richtig so. Das Gerät lässt sich jetzt auf der Firmware-Seite wiederherstellen.</value></data>
+  <data name="DfuLeaveHint" xml:space="preserve"><value>Um DFU ohne Wiederherstellung zu verlassen, das Gerät neu starten erzwingen.</value></data>
+  <data name="DfuFailedRecovery" xml:space="preserve"><value>Das Gerät ist im Wiederherstellungsmodus gelandet, nicht in DFU. Meist wurde die erste Taste etwas zu lange gehalten oder die zweite zu früh losgelassen. Versuch es noch einmal, das geht auch aus dem Wiederherstellungsmodus.</value></data>
+  <data name="DfuFailedBooted" xml:space="preserve"><value>Das Gerät ist normal gestartet. Vermutlich wurde die zweite Taste zu früh losgelassen. Versuch es noch einmal.</value></data>
+  <data name="DfuFailedNothing" xml:space="preserve"><value>Kein Gerät im DFU-Modus erkannt. Ist der Bildschirm schwarz, ist das Gerät vielleicht trotzdem in DFU, aber Windows sieht es nicht: anderes Kabel oder anderen USB-Anschluss probieren. Ist das Apple-Logo erschienen, wurde eine Taste zu lange gehalten.</value></data>
+  <data name="DfuDetailRestart" xml:space="preserve"><value>Neustart nach {0} s</value></data>
+  <data name="DfuDetailNoRestart" xml:space="preserve"><value>Kein Neustart nach {0} s erkannt</value></data>
+  <data name="DfuDetailDfu" xml:space="preserve"><value>DFU {0} s nach dem Neustart</value></data>
+  <data name="DfuDetailRecovery" xml:space="preserve"><value>Wiederherstellungsmodus {0} s nach dem Neustart</value></data>
+  <data name="DfuDetailBooted" xml:space="preserve"><value>Normaler Start {0} s nach dem Neustart</value></data>
+  <data name="DfuFailedNoRestartTaps" xml:space="preserve"><value>Das Gerät hat nicht neu gestartet. Lauter und Leiser schnell hintereinander drücken und direkt danach die Seitentaste halten. Erscheint der Ausschalt-Regler oder Siri, war es zu langsam. Versuch es noch einmal.</value></data>
+  <data name="DfuFailedNoRestart" xml:space="preserve"><value>Das Gerät hat nicht neu gestartet. {0} und {1} genau gleichzeitig drücken und beide halten, bis der Bildschirm schwarz wird. Versuch es noch einmal.</value></data>
+  <data name="BackupIntro" xml:space="preserve"><value>Ein vollständiges Backup des Geräts auf diesem Computer: Einstellungen, Nachrichten, Fotos und App-Daten. Die Apps selbst sind nicht enthalten, das Gerät lädt sie nach einer Wiederherstellung neu. Spätere Backups ergänzen nur, was sich geändert hat.</value></data>
+  <data name="BackupLastFormat" xml:space="preserve"><value>Letztes Backup: {0} ({1})</value></data>
+  <data name="BackupNone" xml:space="preserve"><value>Auf diesem Computer gibt es noch kein Backup dieses Geräts.</value></data>
+  <data name="BackupEstimateFormat" xml:space="preserve"><value>Größe: bis zu {0} (belegter Speicher auf dem Gerät, meist deutlich weniger)</value></data>
+  <data name="BackupFreeFormat" xml:space="preserve"><value>Frei auf dem Laufwerk: {0}</value></data>
+  <data name="BackupSpaceWarning" xml:space="preserve"><value>Auf dem Laufwerk ist möglicherweise nicht genug Platz für dieses Backup. Wähle in den Einstellungen einen anderen Ordner oder schaffe Platz.</value></data>
+  <data name="BackupEncrypted" xml:space="preserve"><value>Backups dieses Geräts werden verschlüsselt.</value></data>
+  <data name="BackupNotEncrypted" xml:space="preserve"><value>Backups dieses Geräts werden nicht verschlüsselt. Passwörter, Health-Daten und WLAN-Einstellungen sind nur in verschlüsselten Backups enthalten.</value></data>
+  <data name="BackupStart" xml:space="preserve"><value>Jetzt sichern</value></data>
+  <data name="BackupPhasePreparing" xml:space="preserve"><value>Warte auf das Gerät …</value></data>
+  <data name="BackupPhaseTransferring" xml:space="preserve"><value>Wird gesichert …</value></data>
+  <data name="BackupPhaseFinishing" xml:space="preserve"><value>Wird abgeschlossen …</value></data>
+  <data name="BackupPasscodeHint" xml:space="preserve"><value>Fragt das Gerät nach dem Code, gib ihn dort ein. Lass das Gerät verbunden, bis das Backup fertig ist.</value></data>
+  <data name="BackupDoneFormat" xml:space="preserve"><value>Backup fertig: {0} in {1}.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Das Backup konnte nicht abgeschlossen werden.</value></data>
+  <data name="BackupFailedHint" xml:space="preserve"><value>Gerät entsperren, verbunden lassen und erneut versuchen. Das letzte vollständige Backup bleibt erhalten.</value></data>
+  <data name="BackupCancelled" xml:space="preserve"><value>Backup abgebrochen. Das letzte vollständige Backup bleibt erhalten.</value></data>
+  <data name="SettingsBackupFolder" xml:space="preserve"><value>Backup-Ordner</value></data>
+  <data name="SettingsBackupFolderHint" xml:space="preserve"><value>Jedes Gerät bekommt einen eigenen Unterordner. Backups können groß werden: am besten ein Laufwerk mit viel freiem Platz wählen.</value></data>
+  <data name="BackupEncryptionTitle" xml:space="preserve"><value>Verschlüsselung</value></data>
+  <data name="BackupEncryptEnableMore" xml:space="preserve"><value>Verschlüsselung einschalten …</value></data>
+  <data name="BackupEncryptDisableMore" xml:space="preserve"><value>Verschlüsselung ausschalten …</value></data>
+  <data name="BackupPasswordChangeMore" xml:space="preserve"><value>Passwort ändern …</value></data>
+  <data name="BackupEncryptEnable" xml:space="preserve"><value>Verschlüsselung einschalten</value></data>
+  <data name="BackupEncryptDisable" xml:space="preserve"><value>Verschlüsselung ausschalten</value></data>
+  <data name="BackupPasswordChange" xml:space="preserve"><value>Passwort ändern</value></data>
+  <data name="BackupEncryptWarning" xml:space="preserve"><value>Das Passwort schützt jedes Backup dieses Geräts, auf jedem Computer. Merk es dir gut: Ohne Passwort lassen sich verschlüsselte Backups weder öffnen noch wiederherstellen, und Apple kann es nicht wiederherstellen. Geht es verloren, lässt es sich nur auf dem Gerät mit „Alle Einstellungen zurücksetzen“ entfernen.</value></data>
+  <data name="BackupPasswordCurrent" xml:space="preserve"><value>Aktuelles Backup-Passwort</value></data>
+  <data name="BackupPasswordNew" xml:space="preserve"><value>Neues Passwort</value></data>
+  <data name="BackupPasswordConfirm" xml:space="preserve"><value>Neues Passwort wiederholen</value></data>
+  <data name="BackupPasswordsDiffer" xml:space="preserve"><value>Die Passwörter stimmen nicht überein.</value></data>
+  <data name="BackupPasscodeConfirmHint" xml:space="preserve"><value>Das Gerät fragt eventuell zur Bestätigung nach seinem Code.</value></data>
+  <data name="BackupPasswordApplying" xml:space="preserve"><value>Warte auf das Gerät …</value></data>
+  <data name="BackupEncryptEnabled" xml:space="preserve"><value>Verschlüsselung ist eingeschaltet. Künftige Backups dieses Geräts werden verschlüsselt.</value></data>
+  <data name="BackupEncryptDisabled" xml:space="preserve"><value>Verschlüsselung ist ausgeschaltet.</value></data>
+  <data name="BackupPasswordChanged" xml:space="preserve"><value>Das Backup-Passwort wurde geändert.</value></data>
+  <data name="BackupWrongPassword" xml:space="preserve"><value>Das Passwort ist falsch. Es wurde nichts geändert.</value></data>
+  <data name="BackupEncryptAlreadyInState" xml:space="preserve"><value>Die Einstellung war auf dem Gerät schon geändert. Die Seite zeigt jetzt den aktuellen Stand.</value></data>
+  <data name="BackupPasswordFailed" xml:space="preserve"><value>Die Verschlüsselung konnte nicht geändert werden.</value></data>
+  <data name="BackupRestoreTitle" xml:space="preserve"><value>Wiederherstellen</value></data>
+  <data name="BackupRestoreFormat" xml:space="preserve"><value>Backup vom {0}. Alles, was seitdem auf dem Gerät dazugekommen ist, geht verloren.</value></data>
+  <data name="BackupRestoreMore" xml:space="preserve"><value>Aus Backup wiederherstellen …</value></data>
+  <data name="BackupRestoreFindMyOn" xml:space="preserve"><value>„Wo ist?“ ist eingeschaltet. iOS erlaubt die Wiederherstellung erst, wenn es auf dem Gerät ausgeschaltet ist: Einstellungen &gt; [dein Name] &gt; Wo ist?</value></data>
+  <data name="BackupRestoreFindMyOff" xml:space="preserve"><value>„Wo ist?“ ist ausgeschaltet.</value></data>
+  <data name="BackupRestoreFindMyUnknown" xml:space="preserve"><value>„Wo ist?“ lässt sich bei dieser iOS-Version nicht auslesen. Ist es eingeschaltet, bricht iOS die Wiederherstellung ab.</value></data>
+  <data name="BackupRestoreConfirm" xml:space="preserve"><value>Mir ist klar, dass die aktuellen Daten auf dem Gerät ersetzt werden.</value></data>
+  <data name="BackupRestoreStart" xml:space="preserve"><value>Jetzt wiederherstellen</value></data>
+  <data name="BackupPhaseRestoring" xml:space="preserve"><value>Wird wiederhergestellt …</value></data>
+  <data name="BackupRestoreDone" xml:space="preserve"><value>Wiederherstellung fertig. Das Gerät startet jetzt neu und richtet sich fertig ein, die Apps lädt es danach neu.</value></data>
+  <data name="BackupRestoreFailed" xml:space="preserve"><value>Die Wiederherstellung konnte nicht abgeschlossen werden.</value></data>
+  <data name="BackupNoDeviceHint" xml:space="preserve"><value>Schließe ein Gerät an, um es zu sichern oder wiederherzustellen. Backups auf diesem Computer kannst du unten durchsuchen.</value></data>
+  <data name="BackupListTitle" xml:space="preserve"><value>Backups auf diesem Computer</value></data>
+  <data name="BackupRowSubtitleFormat" xml:space="preserve"><value>{0} · iOS {1} · {2}</value></data>
+  <data name="BackupEncryptedBadge" xml:space="preserve"><value>Verschlüsselt</value></data>
+  <data name="BackupBrowse" xml:space="preserve"><value>Durchsuchen</value></data>
+  <data name="BackupBrowserBack" xml:space="preserve"><value>‹ Backups</value></data>
+  <data name="BackupBrowserUp" xml:space="preserve"><value>‹ Zurück</value></data>
+  <data name="BackupBrowsePasswordHint" xml:space="preserve"><value>Dieses Backup ist verschlüsselt. Gib das Backup-Passwort ein, um die Dateien zu sehen. Das Passwort wird nicht gespeichert.</value></data>
+  <data name="BackupBrowseOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="BackupBrowseLoading" xml:space="preserve"><value>Backup wird gelesen …</value></data>
+  <data name="BackupBrowseFailed" xml:space="preserve"><value>Das Backup konnte nicht gelesen werden. Backups sehr alter iOS-Versionen haben ein anderes Format.</value></data>
+  <data name="BackupSearchPlaceholder" xml:space="preserve"><value>In diesem Bereich suchen</value></data>
+  <data name="BackupSearchResults" xml:space="preserve"><value>Suchergebnisse</value></data>
+  <data name="BackupDomainSubtitleFormat" xml:space="preserve"><value>{0} Dateien · {1}</value></data>
+  <data name="BackupDomainPhotos" xml:space="preserve"><value>Fotos und Videos</value></data>
+  <data name="BackupDomainMedia" xml:space="preserve"><value>Medien (Anhänge, Aufnahmen)</value></data>
+  <data name="BackupDomainHome" xml:space="preserve"><value>Allgemein (Nachrichten, Notizen, Kontakte, Anrufe …)</value></data>
+  <data name="BackupDomainHealth" xml:space="preserve"><value>Health</value></data>
+  <data name="BackupDomainKeychain" xml:space="preserve"><value>Schlüsselbund</value></data>
+  <data name="BackupDomainWireless" xml:space="preserve"><value>Mobilfunk</value></data>
+  <data name="BackupDomainSettings" xml:space="preserve"><value>Systemeinstellungen</value></data>
+  <data name="BackupDomainKeyboard" xml:space="preserve"><value>Tastatur</value></data>
+  <data name="BackupDomainTones" xml:space="preserve"><value>Klingeltöne</value></data>
+  <data name="BackupDomainBooks" xml:space="preserve"><value>Bücher</value></data>
+  <data name="BackupExportArea" xml:space="preserve"><value>Bereich exportieren …</value></data>
+  <data name="BackupExportSelection" xml:space="preserve"><value>Auswahl exportieren …</value></data>
+  <data name="BackupExportPickTitle" xml:space="preserve"><value>Ordner für den Export wählen</value></data>
+  <data name="BackupExportingFormat" xml:space="preserve"><value>Datei {0} von {1} wird exportiert …</value></data>
+  <data name="BackupExportedFormat" xml:space="preserve"><value>{0} Dateien nach {1} exportiert.</value></data>
+  <data name="BackupExportMissing" xml:space="preserve"><value>Einige aufgelistete Dateien sind nicht im Backup gespeichert und wurden übersprungen.</value></data>
+  <data name="BackupExportFailed" xml:space="preserve"><value>Der Export konnte nicht abgeschlossen werden.</value></data>
+  <data name="BackupDelete" xml:space="preserve"><value>Löschen …</value></data>
+  <data name="BackupDeleteConfirm" xml:space="preserve"><value>Dieses Backup vom Computer löschen? Das lässt sich nicht rückgängig machen. Das Gerät selbst bleibt unverändert.</value></data>
+  <data name="BackupDeleteNow" xml:space="preserve"><value>Löschen</value></data>
+  <data name="BackupDeleteFailed" xml:space="preserve"><value>Das Backup konnte nicht vollständig gelöscht werden.</value></data>
+  <data name="BackupRestoreIntro" xml:space="preserve"><value>Ersetzt die Daten und Einstellungen auf diesem Gerät durch ein Backup: sein eigenes oder das eines anderen Geräts, um Daten zu übertragen. Danach startet das Gerät neu.</value></data>
+  <data name="BackupTransferFormat" xml:space="preserve"><value>Die Daten von „{1}“ (Backup vom {0}) ersetzen alles auf diesem Gerät.</value></data>
+  <data name="BackupRestoreTooNewFormat" xml:space="preserve"><value>Dieses Backup stammt von iOS {0}, auf dem Gerät läuft iOS {1}. iOS übernimmt nur Backups derselben oder einer älteren Version. Aktualisiere zuerst das Gerät.</value></data>
+  <data name="AppsTitle" xml:space="preserve"><value>Apps</value></data>
+  <data name="AppsSummaryFormat" xml:space="preserve"><value>{0} Apps · {1}</value></data>
+  <data name="AppsSizeDetailFormat" xml:space="preserve"><value>App {0} · Daten {1}</value></data>
+  <data name="AppsSearch" xml:space="preserve"><value>Apps suchen</value></data>
+  <data name="AppsLoading" xml:space="preserve"><value>Installierte Apps werden gelesen …</value></data>
+  <data name="AppsLoadFailed" xml:space="preserve"><value>Die Apps konnten nicht gelesen werden.</value></data>
+  <data name="AppsRemove" xml:space="preserve"><value>Löschen …</value></data>
+  <data name="AppsRemoveConfirm" xml:space="preserve"><value>Diese App mit allen Daten vom Gerät löschen? Daten, die nicht in einem Backup oder in iCloud liegen, gehen verloren.</value></data>
+  <data name="AppsRemoveNow" xml:space="preserve"><value>Löschen</value></data>
+  <data name="AppsRemoveFailed" xml:space="preserve"><value>Die App konnte nicht gelöscht werden.</value></data>
+  <data name="AppsInstall" xml:space="preserve"><value>IPA installieren …</value></data>
+  <data name="AppsPickIpaTitle" xml:space="preserve"><value>App wählen (.ipa)</value></data>
+  <data name="AppsIpaFileType" xml:space="preserve"><value>iOS-App</value></data>
+  <data name="AppsUploading" xml:space="preserve"><value>App wird auf das Gerät kopiert …</value></data>
+  <data name="AppsInstalling" xml:space="preserve"><value>Das Gerät installiert die App …</value></data>
+  <data name="AppsInstalled" xml:space="preserve"><value>Die App ist installiert.</value></data>
+  <data name="AppsInstallFailed" xml:space="preserve"><value>Die App konnte nicht installiert werden.</value></data>
+  <data name="AppsInstallRejectedHint" xml:space="preserve"><value>Das Gerät hat die App abgelehnt. Meist ist die IPA nicht für dieses Gerät signiert oder braucht eine neuere iOS-Version.</value></data>
+  <data name="AppsStuckTitle" xml:space="preserve"><value>Hängengebliebene Installationen</value></data>
+  <data name="AppsStuckHint" xml:space="preserve"><value>Diese Icons sind auf dem Home-Bildschirm, aber es ist keine App dahinter installiert, meist nach einer fehlgeschlagenen oder abgebrochenen Installation. Das Entfernen betrifft keine andere App.</value></data>
+  <data name="AppsStuckRemove" xml:space="preserve"><value>Icons entfernen</value></data>
+  <data name="AppsStuckRemoved" xml:space="preserve"><value>Die hängengebliebenen Icons sind entfernt.</value></data>
+  <data name="AppsStuckRemoveFailed" xml:space="preserve"><value>Nicht alle Icons konnten entfernt werden.</value></data>
+  <data name="PhotosTitle" xml:space="preserve"><value>Fotos</value></data>
+  <data name="PhotosSummaryFormat" xml:space="preserve"><value>{0} Fotos · {1} Videos · {2}</value></data>
+  <data name="PhotosLoading" xml:space="preserve"><value>Fotos werden gelesen …</value></data>
+  <data name="PhotosLoadFailed" xml:space="preserve"><value>Die Fotos konnten nicht gelesen werden.</value></data>
+  <data name="PhotosEmpty" xml:space="preserve"><value>Auf dem Gerät sind keine Fotos oder Videos.</value></data>
+  <data name="PhotosCloudHint" xml:space="preserve"><value>iCloud-Fotos ist eingeschaltet. Angezeigt werden nur Fotos, die auf dem Gerät selbst liegen; der Rest ist in iCloud.</value></data>
+  <data name="PhotosExportAll" xml:space="preserve"><value>Alle exportieren …</value></data>
+  <data name="PhotosExportSelection" xml:space="preserve"><value>Auswahl exportieren …</value></data>
+  <data name="PhotosSelectNone" xml:space="preserve"><value>Auswahl aufheben</value></data>
+  <data name="PhotosPickFolderTitle" xml:space="preserve"><value>Ordner für die Fotos wählen</value></data>
+  <data name="PhotosExportingFormat" xml:space="preserve"><value>{0} von {1} wird exportiert …</value></data>
+  <data name="PhotosExportedFormat" xml:space="preserve"><value>{0} Dateien nach {1} exportiert.</value></data>
+  <data name="PhotosExportFailed" xml:space="preserve"><value>Der Export konnte nicht abgeschlossen werden.</value></data>
+  <data name="PhotosMoreFormat" xml:space="preserve"><value>Mehr anzeigen (noch {0})</value></data>
+  <data name="FilesTitle" xml:space="preserve"><value>Dateien</value></data>
+  <data name="FilesMediaArea" xml:space="preserve"><value>Medienbereich</value></data>
+  <data name="FilesLoading" xml:space="preserve"><value>Ordner wird gelesen …</value></data>
+  <data name="FilesLoadFailed" xml:space="preserve"><value>Die Dateien konnten nicht gelesen werden.</value></data>
+  <data name="FilesUpload" xml:space="preserve"><value>Hochladen …</value></data>
+  <data name="FilesDelete" xml:space="preserve"><value>Löschen …</value></data>
+  <data name="FilesDeleteNow" xml:space="preserve"><value>Löschen</value></data>
+  <data name="FilesDeleteConfirmFormat" xml:space="preserve"><value>{0} ausgewählte Einträge vom Gerät löschen? Ordner werden mit ihrem gesamten Inhalt gelöscht. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="FilesDeleteFailed" xml:space="preserve"><value>Nicht alles konnte gelöscht werden.</value></data>
+  <data name="FilesDownloadSelection" xml:space="preserve"><value>Auswahl herunterladen …</value></data>
+  <data name="FilesDownloadFolder" xml:space="preserve"><value>Ordner herunterladen …</value></data>
+  <data name="FilesPickFolderTitle" xml:space="preserve"><value>Ordner für den Download wählen</value></data>
+  <data name="FilesPickFilesTitle" xml:space="preserve"><value>Dateien zum Hochladen wählen</value></data>
+  <data name="FilesProgressFormat" xml:space="preserve"><value>Datei {0} von {1} …</value></data>
+  <data name="FilesDownloadedFormat" xml:space="preserve"><value>{0} Dateien nach {1} heruntergeladen.</value></data>
+  <data name="FilesUploadedFormat" xml:space="preserve"><value>{0} Dateien hochgeladen.</value></data>
+  <data name="FilesTransferFailed" xml:space="preserve"><value>Die Übertragung konnte nicht abgeschlossen werden.</value></data>
+  <data name="ContactsOpen" xml:space="preserve"><value>Kontakte</value></data>
+  <data name="ContactsBackToFiles" xml:space="preserve"><value>Dateien</value></data>
+  <data name="ContactsTitle" xml:space="preserve"><value>Kontakte</value></data>
+  <data name="ContactsSummaryFormat" xml:space="preserve"><value>{0} Kontakte</value></data>
+  <data name="ContactsLoading" xml:space="preserve"><value>Kontakte werden gelesen …</value></data>
+  <data name="ContactsReadFailed" xml:space="preserve"><value>Die Kontakte konnten nicht gelesen werden.</value></data>
+  <data name="ContactsExportVCard" xml:space="preserve"><value>Als vCard exportieren …</value></data>
+  <data name="ContactsExportCsv" xml:space="preserve"><value>Als CSV exportieren …</value></data>
+  <data name="ContactsSaveTitle" xml:space="preserve"><value>Kontakte speichern</value></data>
+  <data name="ContactsFileNameFormat" xml:space="preserve"><value>Kontakte {0}</value></data>
+  <data name="ContactsExportedFormat" xml:space="preserve"><value>{0} Kontakte in {1} gespeichert.</value></data>
+  <data name="UpdateBlockTitle" xml:space="preserve"><value>iOS-Updates stoppen</value></data>
+  <data name="UpdateBlockIntro" xml:space="preserve"><value>Ein Beta-Softwareprofil sorgt dafür, dass das iPhone oder iPad keine iOS-Updates mehr anbietet. Du installierst es am Gerät selbst; iDevice Studio zeigt, ob es aktiv ist, und kann es wieder entfernen.</value></data>
+  <data name="UpdateBlockNoDevice" xml:space="preserve"><value>Schließe ein Gerät an, um zu sehen, ob Updates blockiert sind.</value></data>
+  <data name="UpdateBlockChecking" xml:space="preserve"><value>Installierte Profile werden geprüft …</value></data>
+  <data name="UpdateBlockActiveFormat" xml:space="preserve"><value>Updates sind durch das Profil „{0}“ blockiert.</value></data>
+  <data name="UpdateBlockUntilFormat" xml:space="preserve"><value>Das Profil läuft am {0} ab. Danach bietet iOS wieder Updates an.</value></data>
+  <data name="UpdateBlockNone" xml:space="preserve"><value>Es ist keine Update-Sperre installiert. Das Gerät bietet iOS-Updates wie gewohnt an.</value></data>
+  <data name="UpdateBlockRemove" xml:space="preserve"><value>Profil entfernen</value></data>
+  <data name="UpdateBlockRemoveConfirm" xml:space="preserve"><value>Profil entfernen? Danach bietet das Gerät wieder iOS-Updates an.</value></data>
+  <data name="UpdateBlockRemoving" xml:space="preserve"><value>Profil wird entfernt …</value></data>
+  <data name="UpdateBlockRemoved" xml:space="preserve"><value>Das Profil wurde entfernt. Das Gerät bietet wieder iOS-Updates an.</value></data>
+  <data name="UpdateBlockRemoveFailed" xml:space="preserve"><value>Das Profil konnte nicht entfernt werden. Du kannst es am Gerät unter Einstellungen → Allgemein → VPN &amp; Geräteverwaltung entfernen.</value></data>
+  <data name="UpdateBlockStatusFailed" xml:space="preserve"><value>Die installierten Profile konnten nicht gelesen werden.</value></data>
+  <data name="UpdateBlockGuideTitle" xml:space="preserve"><value>So blockierst du Updates</value></data>
+  <data name="UpdateBlockStep1" xml:space="preserve"><value>1. Scanne den QR-Code mit der Kamera des iPhones oder iPads und öffne die Seite in Safari.</value></data>
+  <data name="UpdateBlockStep2" xml:space="preserve"><value>2. Folge dort dem Link zum Profil und tippe auf „Zulassen“.</value></data>
+  <data name="UpdateBlockStep3" xml:space="preserve"><value>3. Öffne Einstellungen → Profil geladen → Installieren und starte das Gerät neu.</value></data>
+  <data name="UpdateBlockStep4" xml:space="preserve"><value>4. Schon ein Update geladen? Lösche es unter Einstellungen → Allgemein → iPhone-Speicher.</value></data>
+  <data name="UpdateBlockNote" xml:space="preserve"><value>Das Profil läuft nach einigen Monaten von selbst ab. Apple kann diesen Weg jederzeit unterbinden.</value></data>
+  <data name="UpdateBlockOpenPage" xml:space="preserve"><value>Seite auf diesem Computer öffnen</value></data>
+  <data name="EraseTitle" xml:space="preserve"><value>Gerät löschen</value></data>
+  <data name="EraseIntro" xml:space="preserve"><value>Löscht alle Inhalte und Einstellungen. Das Gerät behält seine iOS-Version und startet danach in den Einrichtungsassistenten. Es wird nichts heruntergeladen, das dauert nur wenige Minuten. eSIM-Tarife bleiben erhalten.</value></data>
+  <data name="EraseNoDevices" xml:space="preserve"><value>Schließe ein Gerät an, das diesem Computer vertraut.</value></data>
+  <data name="EraseFindMyOn" xml:space="preserve"><value>„Wo ist?“: an. Nach dem Löschen fragt das Gerät nach seinem Apple Account (Aktivierungssperre).</value></data>
+  <data name="EraseFindMyOff" xml:space="preserve"><value>„Wo ist?“: aus.</value></data>
+  <data name="EraseFindMyUnknown" xml:space="preserve"><value>„Wo ist?“: bei dieser iOS-Version unbekannt.</value></data>
+  <data name="EraseFindMyWarning" xml:space="preserve"><value>Bei mindestens einem ausgewählten Gerät ist „Wo ist?“ an oder nicht auslesbar. Nach dem Löschen lässt es sich nur mit dem Passwort des verknüpften Apple Accounts wieder einrichten. Stelle sicher, dass du es kennst, oder schalte „Wo ist?“ vorher am Gerät aus.</value></data>
+  <data name="EraseConfirm" xml:space="preserve"><value>Mir ist klar, dass alle Daten auf den ausgewählten Geräten gelöscht werden. Das lässt sich nicht rückgängig machen.</value></data>
+  <data name="EraseButtonFormat" xml:space="preserve"><value>Löschen ({0})</value></data>
+  <data name="EraseRowSending" xml:space="preserve"><value>Anfrage wird gesendet …</value></data>
+  <data name="EraseRowAccepted" xml:space="preserve"><value>Wird gelöscht. Das Gerät startet danach in den Einrichtungsassistenten.</value></data>
+  <data name="EraseRowFailed" xml:space="preserve"><value>Das Gerät hat die Anfrage nicht angenommen.</value></data>
+  <data name="EraseStarted" xml:space="preserve"><value>Die Geräte löschen sich jetzt und starten in den Einrichtungsassistenten. Du kannst sie trennen, sobald der Einrichtungsbildschirm erscheint.</value></data>
+  <data name="EraseRowRestartManually" xml:space="preserve"><value>Das Gerät zeigt „Zurücksetzen“, ließ sich aber nicht neu starten. Starte es jetzt neu: Das Löschen beginnt nach dem Neustart.</value></data>
+  <data name="ActivationTitle" xml:space="preserve"><value>Geräte aktivieren</value></data>
+  <data name="ActivationIntro" xml:space="preserve"><value>Aktiviert gelöschte oder wiederhergestellte Geräte bei Apples Aktivierungsserver, damit du diesen Schritt nicht an jedem Gerät einzeln machen musst. Geräte mit Aktivierungssperre werden nur gemeldet; richte sie am Gerät mit ihrem Apple Account ein.</value></data>
+  <data name="ActivationNoDevices" xml:space="preserve"><value>Kein angeschlossenes Gerät wartet auf die Aktivierung.</value></data>
+  <data name="ActivationButtonFormat" xml:space="preserve"><value>Aktivieren ({0})</value></data>
+  <data name="ActivationRowRunning" xml:space="preserve"><value>Wird aktiviert …</value></data>
+  <data name="ActivationRowDone" xml:space="preserve"><value>Aktiviert. Setze die Einrichtung am Gerät fort.</value></data>
+  <data name="ActivationRowLocked" xml:space="preserve"><value>Aktivierungssperre: Apple fragt nach dem Apple Account, mit dem das Gerät verknüpft ist. Richte es am Gerät ein.</value></data>
+  <data name="ActivationRowFailed" xml:space="preserve"><value>Aktivierung fehlgeschlagen. Versuche es erneut, oder aktiviere das Gerät im Einrichtungsassistenten. Die Details stehen im Protokoll.</value></data>
+  <data name="EraseRowNotReady" xml:space="preserve"><value>Das Gerät ist noch in der Einrichtung oder startet gerade und lässt sich jetzt nicht löschen. Schließe die Einrichtung ab (oder warte, bis es gestartet ist) und versuche es erneut.</value></data>
+  <data name="DriverToolTitle" xml:space="preserve"><value>Apple-Treiber &amp; Dienste</value></data>
+  <data name="DriverToolIntro" xml:space="preserve"><value>iDevice Studio spricht über Apple Mobile Device Support mit deinen Geräten. Wird kein Gerät erkannt, starte hier den Dienst neu oder aktualisiere die Treiber.</value></data>
+  <data name="DriverToolService" xml:space="preserve"><value>Apple Mobile Device Service</value></data>
+  <data name="DriverToolStartType" xml:space="preserve"><value>Starttyp</value></data>
+  <data name="DriverToolConnection" xml:space="preserve"><value>Geräteverbindung</value></data>
+  <data name="DriverToolVersion" xml:space="preserve"><value>Apple Mobile Device Support</value></data>
+  <data name="DriverToolProducts" xml:space="preserve"><value>Installierte Apple-Software</value></data>
+  <data name="DriverToolRestart" xml:space="preserve"><value>Dienst neu starten</value></data>
+  <data name="DriverToolRestartHint" xml:space="preserve"><value>Stellt den Dienst auf automatischen Start, beendet ihn und startet ihn neu.</value></data>
+  <data name="DriverToolReinstall" xml:space="preserve"><value>Treiber aktualisieren</value></data>
+  <data name="DriverToolReinstallHint" xml:space="preserve"><value>Lädt das aktuelle Apple Mobile Device Support von Apple, prüft Apples Signatur und installiert es. Ist die installierte Version schon aktuell, ändert sich nichts.</value></data>
+  <data name="DriverToolAdminHint" xml:space="preserve"><value>Beides braucht Administratorrechte; Windows fragt nach einer Bestätigung.</value></data>
+  <data name="DriverServiceRunning" xml:space="preserve"><value>Läuft</value></data>
+  <data name="DriverServiceStopped" xml:space="preserve"><value>Beendet</value></data>
+  <data name="DriverServiceNotInstalled" xml:space="preserve"><value>Nicht installiert</value></data>
+  <data name="DriverServiceStarting" xml:space="preserve"><value>Wird gestartet …</value></data>
+  <data name="DriverServiceStopping" xml:space="preserve"><value>Wird beendet oder pausiert</value></data>
+  <data name="DriverServiceUnknown" xml:space="preserve"><value>Unbekannt</value></data>
+  <data name="DriverStartAutomatic" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="DriverStartManual" xml:space="preserve"><value>Manuell</value></data>
+  <data name="DriverStartDisabled" xml:space="preserve"><value>Deaktiviert</value></data>
+  <data name="DriverNotInstalledShort" xml:space="preserve"><value>Nicht installiert</value></data>
+  <data name="DriverMuxReachable" xml:space="preserve"><value>Bereit (usbmuxd antwortet)</value></data>
+  <data name="DriverMuxUnreachable" xml:space="preserve"><value>Nicht erreichbar: Der Dienst antwortet nicht</value></data>
+  <data name="DeviceSectionPower" xml:space="preserve"><value>Anschluss &amp; Laden</value></data>
+  <data name="PowerFieldPort" xml:space="preserve"><value>Anschluss</value></data>
+  <data name="PowerFieldSource" xml:space="preserve"><value>Stromquelle</value></data>
+  <data name="PowerFieldRating" xml:space="preserve"><value>Leistung</value></data>
+  <data name="PowerFieldAdapter" xml:space="preserve"><value>Netzteil</value></data>
+  <data name="PowerFieldState" xml:space="preserve"><value>Status</value></data>
+  <data name="PowerSourceWireless" xml:space="preserve"><value>Kabellos (Qi oder MagSafe)</value></data>
+  <data name="PowerSourceNone" xml:space="preserve"><value>Keine</value></data>
+  <data name="PowerSourceComputer" xml:space="preserve"><value>Computer (USB-Anschluss)</value></data>
+  <data name="PowerSourcePd" xml:space="preserve"><value>USB-C-Netzteil (Power Delivery)</value></data>
+  <data name="PowerSourceAdapter" xml:space="preserve"><value>USB-Netzteil</value></data>
+  <data name="PowerCharging" xml:space="preserve"><value>Lädt</value></data>
+  <data name="PowerConnectedNotCharging" xml:space="preserve"><value>Angeschlossen, lädt nicht (Akku voll oder optimiertes Laden)</value></data>
+  <data name="PowerOnBattery" xml:space="preserve"><value>Akkubetrieb</value></data>
+  <data name="TaskContent" xml:space="preserve"><value>Apps, Fotos und Dateien verwalten</value></data>
+  <data name="TaskContentDescription" xml:space="preserve"><value>Apps installieren und löschen, Fotos exportieren, Dateien übertragen.</value></data>
+  <data name="TaskTools" xml:space="preserve"><value>Löschen, aktivieren und mehr</value></data>
+  <data name="TaskToolsDescription" xml:space="preserve"><value>Geräte löschen oder aktivieren, iOS-Updates stoppen, Treiber reparieren.</value></data>
+  <data name="RawDetailsOpen" xml:space="preserve"><value>Alle Werte …</value></data>
+  <data name="RawDetailsTitle" xml:space="preserve"><value>Alle Werte</value></data>
+  <data name="RawDetailsBack" xml:space="preserve"><value>Zurück</value></data>
+  <data name="RawDetailsSearch" xml:space="preserve"><value>Schlüssel und Werte durchsuchen</value></data>
+  <data name="RawDetailsCopy" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="RawDetailsExportText" xml:space="preserve"><value>Als TXT exportieren …</value></data>
+  <data name="RawDetailsExportJson" xml:space="preserve"><value>Als JSON exportieren …</value></data>
+  <data name="RawDetailsCountFormat" xml:space="preserve"><value>{0} von {1} Werten</value></data>
+  <data name="RawDetailsPrivacy" xml:space="preserve"><value>Enthält Seriennummer, IMEI und weitere persönliche Daten. Exporte nur an Personen weitergeben, denen du vertraust.</value></data>
+  <data name="RawDetailsLoading" xml:space="preserve"><value>Werte werden gelesen …</value></data>
+  <data name="RawDetailsFailed" xml:space="preserve"><value>Die Werte konnten nicht gelesen werden.</value></data>
+  <data name="RawDetailsExportFailed" xml:space="preserve"><value>Die Datei konnte nicht gespeichert werden.</value></data>
+  <data name="RawDetailsCopied" xml:space="preserve"><value>Die angezeigten Werte wurden kopiert.</value></data>
+  <data name="RawDetailsExportedFormat" xml:space="preserve"><value>Gespeichert als {0}.</value></data>
+  <data name="RawDetailsSaveTitle" xml:space="preserve"><value>Werte exportieren</value></data>
+  <data name="LogLevelAll" xml:space="preserve"><value>Alle Stufen</value></data>
+  <data name="LogLevelNotice" xml:space="preserve"><value>Ab Notice</value></data>
+  <data name="LogLevelWarning" xml:space="preserve"><value>Ab Warnung</value></data>
+  <data name="LogLevelError" xml:space="preserve"><value>Ab Fehler</value></data>
+  <data name="LogLevelFault" xml:space="preserve"><value>Ab Fault</value></data>
+  <data name="LogLevelTip" xml:space="preserve"><value>Mindest-Stufe</value></data>
+  <data name="DeviceFieldManufactured" xml:space="preserve"><value>Hergestellt</value></data>
+  <data name="DeviceManufacturedTip" xml:space="preserve"><value>Aus der Seriennummer abgeleitet (ungefähr). Seriennummern ab 2021 enthalten kein Datum.</value></data>
+  <data name="DeviceFieldJailbreak" xml:space="preserve"><value>Jailbreak</value></data>
+  <data name="DeviceJailbreakFormat" xml:space="preserve"><value>Hinweise auf einen Jailbreak gefunden: {0}</value></data>
+  <data name="PortDockConnector" xml:space="preserve"><value>30-Pin-Dock-Anschluss</value></data>
+  <data name="DeviceLegacyFormat" xml:space="preserve"><value>iOS {0} wird nur eingeschränkt unterstützt (vollständig ab iOS {1}). Geräteinfo, Diagnose, Live-Log, Wiederherstellungsmodus, Apps, Fotos und Dateien funktionieren; Backup, Neustart, Ausschalten und die DFU-Anleitung sind nicht verfügbar.</value></data>
+  <data name="BackupLegacyHint" xml:space="preserve"><value>Backups brauchen iOS 6 oder neuer. Auf diesem Gerät läuft ein älteres iOS.</value></data>
+</root>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\IDeviceStudio.Core\IDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Native\IDeviceStudio.Native.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Public Apple Root CA (https://www.apple.com/certificateauthority/), the only trust anchor for gs.apple.com. -->
+    <EmbeddedResource Include="Resources/AppleIncRootCertificate.cer" LogicalName="IDeviceStudio.Firmware.AppleIncRootCertificate.cer" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="IDeviceStudio.Firmware.Tests" />
+  </ItemGroup>
+</Project>

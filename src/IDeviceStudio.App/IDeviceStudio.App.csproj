@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>IDeviceStudio</AssemblyName>
+    <RootNamespace>IDeviceStudio.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Release builds: Native AOT, Windows x64 only. `dotnet publish src/IDeviceStudio.App -c Release -r win-x64` -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishAot>true</PublishAot>
+    <StackTraceSupport>true</StackTraceSupport>
+    <!-- Keep the publish folder shippable: no XML docs, no symbols.
+         The native PDB stays in obj/ for crash symbolication. -->
+    <PublishDocumentationFiles>false</PublishDocumentationFiles>
+    <PublishReferencesDocumentationFiles>false</PublishReferencesDocumentationFiles>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+
+  <!-- Native NuGet packages (SkiaSharp, HarfBuzzSharp) ship their own PDBs; drop them from publish. -->
+  <Target Name="RemoveNativeSymbolsFromPublish" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(Configuration)' == 'Release'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" />
+    </ItemGroup>
+  </Target>
+
+  <PropertyGroup>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Public key for the update feed signature (build/new-signing-key.ps1). Without it updates stay off. -->
+  <ItemGroup Condition="Exists('..\..\build\update-signing.pub')">
+    <EmbeddedResource Include="..\..\build\update-signing.pub" LogicalName="IDeviceStudio.UpdateSigning.pub" />
+  </ItemGroup>
+
+  <!-- UI strings: Strings.resx (English, fallback) + Strings.de.resx. The build generates a typed
+       Strings class (no reflection, AOT-safe); XAML uses {x:Static res:Strings.Key}. -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.g.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>IDeviceStudio.App.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Velopack" />
+    <PackageReference Include="QRCoder" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IDeviceStudio.Core\IDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Devices\IDeviceStudio.Devices.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Firmware\IDeviceStudio.Firmware.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Backup\IDeviceStudio.Backup.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Api\IDeviceStudio.Api.csproj" />
+  </ItemGroup>
+
+  <!-- Pinned libimobiledevice-suite DLLs (+ selected CLI tools) next to the exe. -->
+  <Import Project="..\..\build\NativeLibs.targets" />
+  <ItemGroup>
+    <!-- License notices ship next to the exe (MIT requires the AppleDB notice with the data). -->
+    <!-- Shipped as .txt so it opens in Notepad on every PC (Settings → About): our GPL-3.0 and the third-party notices. -->
+    <None Include="..\..\LICENSE" Link="LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\licenses\*.txt" Link="licenses\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+</Project>

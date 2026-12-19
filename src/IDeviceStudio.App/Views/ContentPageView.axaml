@@ -1,0 +1,132 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:core="using:IDeviceStudio.Core.Apps"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.Views.ContentPageView"
+             x:DataType="vm:ContentPageViewModel">
+  <Panel>
+    <StackPanel IsVisible="{Binding !HasDevice}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="360">
+      <TextBlock Classes="title" HorizontalAlignment="Center" TextAlignment="Center" Text="{x:Static res:Strings.DevicesNone}" />
+      <TextBlock Classes="secondary" HorizontalAlignment="Center" TextAlignment="Center" Text="{x:Static res:Strings.DevicesNoneHint}" />
+    </StackPanel>
+
+    <Grid IsVisible="{Binding HasDevice}" Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,Auto,*" MaxWidth="900" HorizontalAlignment="Stretch">
+      <StackPanel Spacing="4" Margin="0,0,0,16">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavContent}" />
+        <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" />
+        <TabStrip Margin="-12,8,0,0" SelectedIndex="{Binding Section}" IsVisible="{Binding IsReady}">
+          <TabStripItem Content="{x:Static res:Strings.AppsTitle}" />
+          <TabStripItem Content="{x:Static res:Strings.PhotosTitle}" />
+          <TabStripItem Content="{x:Static res:Strings.FilesTitle}" />
+        </TabStrip>
+      </StackPanel>
+
+      <Panel Grid.Row="1" Grid.RowSpan="3" IsVisible="{Binding ShowPhotosSection}">
+        <views:PhotosView DataContext="{Binding Photos}" />
+      </Panel>
+      <Panel Grid.Row="1" Grid.RowSpan="3" IsVisible="{Binding ShowFilesSection}">
+        <views:FilesView DataContext="{Binding Files}" />
+      </Panel>
+
+      <TextBlock Grid.Row="1" Classes="secondary" IsVisible="{Binding NeedsTrust}" Text="{x:Static res:Strings.DetailsNeedTrust}" />
+
+      <!-- Toolbar, install progress, messages -->
+      <StackPanel Grid.Row="1" Spacing="12" Margin="0,0,0,12" IsVisible="{Binding ShowAppsSection}">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+          <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.AppsTitle}" />
+            <TextBlock Classes="caption" Text="{Binding SummaryText}" />
+          </StackPanel>
+          <TextBox Grid.Column="1" PlaceholderText="{x:Static res:Strings.AppsSearch}" Text="{Binding SearchText}" VerticalAlignment="Center" />
+          <Button Grid.Column="2" Margin="8,0,0,0" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" />
+          <Button Grid.Column="3" Margin="8,0,0,0" Classes="accent" Content="{x:Static res:Strings.AppsInstall}" Command="{Binding InstallCommand}" />
+        </Grid>
+        <Border Classes="card" IsVisible="{Binding IsInstalling}">
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding InstallText}" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding InstallPercent}" IsIndeterminate="{Binding InstallIndeterminate}" />
+          </StackPanel>
+        </Border>
+        <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasMessage}">
+          <Ellipse Classes="status ok" VerticalAlignment="Top" Margin="0,6,10,0" />
+          <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding Message}" />
+        </Grid>
+        <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+        <!-- Stuck installs: icons on the home screen without an app behind them. -->
+        <Border Classes="card" IsVisible="{Binding HasStuck}">
+          <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="Auto,*">
+              <Ellipse Classes="status attention" VerticalAlignment="Top" Margin="0,6,10,0" />
+              <StackPanel Grid.Column="1" Spacing="4">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.AppsStuckTitle}" />
+                <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.AppsStuckHint}" />
+              </StackPanel>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Stuck}" Margin="20,0,0,0">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="core:StuckInstall">
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Button Margin="20,0,0,0" Content="{x:Static res:Strings.AppsStuckRemove}" Command="{Binding RemoveStuckCommand}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <Panel Grid.Row="3" IsVisible="{Binding IsAppsSection}">
+      <StackPanel Spacing="8" IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="secondary" Text="{x:Static res:Strings.AppsLoading}" />
+        <ProgressBar IsIndeterminate="True" Width="320" HorizontalAlignment="Left" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="0" IsVisible="{Binding ShowList}">
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Apps}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:AppRowViewModel">
+                <StackPanel Spacing="8" Margin="16,8">
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                    <Panel Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Center">
+                      <Border CornerRadius="9" Background="{DynamicResource SeparatorBrush}" IsVisible="{Binding !HasIcon}" />
+                      <Border CornerRadius="9" ClipToBounds="True" IsVisible="{Binding HasIcon}">
+                        <Image Source="{Binding Icon}" Width="40" Height="40" />
+                      </Border>
+                    </Panel>
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Spacing="2" VerticalAlignment="Center" Margin="12,0">
+                      <TextBlock TextAlignment="Right" Text="{Binding SizeText}" />
+                      <TextBlock Classes="caption" TextAlignment="Right" Text="{Binding SizeDetail}" />
+                    </StackPanel>
+                    <Button Grid.Column="3" VerticalAlignment="Center" Content="{x:Static res:Strings.AppsRemove}" IsVisible="{Binding ShowActions}"
+                            Command="{Binding $parent[UserControl].((vm:ContentPageViewModel)DataContext).AskRemoveCommand}" CommandParameter="{Binding}" />
+                    <ProgressBar Grid.Column="3" IsIndeterminate="True" Width="100" VerticalAlignment="Center" IsVisible="{Binding IsRemoving}" />
+                  </Grid>
+                  <Panel IsVisible="{Binding IsConfirmingRemove}">
+                    <Grid ColumnDefinitions="*,Auto" Margin="52,0,0,0">
+                      <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{x:Static res:Strings.AppsRemoveConfirm}" />
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+                        <Button Classes="accent" Content="{x:Static res:Strings.AppsRemoveNow}"
+                                Command="{Binding $parent[UserControl].((vm:ContentPageViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                        <Button Content="{x:Static res:Strings.ActionCancel}"
+                                Command="{Binding $parent[UserControl].((vm:ContentPageViewModel)DataContext).CancelRemoveCommand}" CommandParameter="{Binding}" />
+                      </StackPanel>
+                    </Grid>
+                  </Panel>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Border>
+      </Panel>
+    </Grid>
+  </Panel>
+</UserControl>

@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.DriverSetupView"
+             x:DataType="vm:DriverSetupViewModel"
+             Background="{DynamicResource WindowBrush}">
+  <!-- Covers the pages while the driver is missing: without it no device shows up anywhere. -->
+  <Border Classes="card" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560" Margin="24" Padding="28">
+    <StackPanel Spacing="14">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Path Classes="icon" Data="{StaticResource IconCable}" VerticalAlignment="Center" />
+        <TextBlock Classes="caption" VerticalAlignment="Center" Text="{x:Static res:Strings.DriverSetupCaption}" />
+      </StackPanel>
+      <TextBlock Classes="title" TextWrapping="Wrap" Text="{Binding Title}" />
+      <TextBlock TextWrapping="Wrap" Text="{Binding Text}" IsVisible="{Binding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+      <!-- Progress while checking or working. -->
+      <StackPanel Spacing="6" IsVisible="{Binding IsWorking}">
+        <ProgressBar IsIndeterminate="{Binding IsProgressIndeterminate}" Value="{Binding ProgressPercent}" Maximum="100" />
+        <TextBlock Classes="secondary" Text="{Binding StepText}" TextWrapping="Wrap" />
+      </StackPanel>
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsChecking}" />
+
+      <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{Binding Message}" IsVisible="{Binding HasMessage}" />
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding IsFailed}" />
+
+      <!-- Missing -->
+      <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding IsMissing}" Text="{x:Static res:Strings.DriverMissingSource}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsMissing}">
+        <Button Classes="accent" Content="{x:Static res:Strings.DriverInstall}" Command="{Binding InstallCommand}" />
+        <Button Content="{x:Static res:Strings.DriverLater}" Command="{Binding DismissCommand}" />
+      </StackPanel>
+
+      <!-- Service stopped / not answering -->
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsServiceProblem}">
+        <Button Classes="accent" Content="{x:Static res:Strings.DriverRepair}" Command="{Binding RepairCommand}" />
+        <Button Content="{x:Static res:Strings.DriverCheckAgain}" Command="{Binding CheckCommand}" />
+        <Button Content="{x:Static res:Strings.DriverLater}" Command="{Binding DismissCommand}" />
+      </StackPanel>
+
+      <!-- Reboot -->
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsRebootRequired}">
+        <Button Content="{x:Static res:Strings.DriverCheckAgain}" Command="{Binding CheckCommand}" />
+        <Button Content="{x:Static res:Strings.DriverLater}" Command="{Binding DismissCommand}" />
+      </StackPanel>
+
+      <!-- Failed: retry, Apple's own app as fallback, the log for support. -->
+      <StackPanel Spacing="10" IsVisible="{Binding IsFailed}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="accent" Content="{x:Static res:Strings.DriverRetry}" Command="{Binding InstallCommand}" />
+          <Button Content="{x:Static res:Strings.DriverLater}" Command="{Binding DismissCommand}" />
+        </StackPanel>
+        <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.DriverFallbackText}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{x:Static res:Strings.DriverOpenStore}" Command="{Binding OpenStoreCommand}" />
+          <Button Content="{x:Static res:Strings.DriverOpenLog}" Command="{Binding OpenLogCommand}" IsVisible="{Binding HasLog}" />
+        </StackPanel>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

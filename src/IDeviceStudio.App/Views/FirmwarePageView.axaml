@@ -1,0 +1,232 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.Views.FirmwarePageView"
+             x:DataType="vm:FirmwarePageViewModel">
+  <ScrollViewer>
+    <Grid Margin="{DynamicResource PagePadding}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="880" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+      <StackPanel Spacing="20" IsVisible="{Binding IsBrowsing}">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavFirmware}" />
+          <TextBlock Classes="secondary" Text="{x:Static res:Strings.FirmwareSubtitle}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Model: follows the selected device; any other model can be picked. -->
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.FirmwareModelLabel}" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <ComboBox ItemsSource="{Binding Models}" SelectedItem="{Binding SelectedModel}" MinWidth="380" MaxDropDownHeight="400"
+                      PlaceholderText="{x:Static res:Strings.FirmwareNoModel}"
+                      AutomationProperties.Name="{x:Static res:Strings.FirmwareModelLabel}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:ModelOption">
+                  <TextBlock Text="{Binding Display}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button IsVisible="{Binding CanUseConnected}" Content="{x:Static res:Strings.FirmwareUseConnected}" Command="{Binding UseConnectedCommand}" />
+          </StackPanel>
+          <CheckBox IsChecked="{Binding ShowAll}" Content="{x:Static res:Strings.FirmwareShowAll}" IsVisible="{Binding HasModel}" />
+        </StackPanel>
+
+        <TextBlock Classes="secondary" IsVisible="{Binding !HasModel}" Text="{x:Static res:Strings.FirmwareNoModel}" />
+        <TextBlock Classes="secondary" IsVisible="{Binding IsLoading}" Text="{x:Static res:Strings.FirmwareLoading}" />
+
+        <Border Classes="card" IsVisible="{Binding HasLoadError}">
+          <StackPanel Spacing="12">
+            <ContentControl Content="{Binding LoadError}" />
+            <Button Classes="accent" HorizontalAlignment="Left" Content="{x:Static res:Strings.ActionTryAgain}" Command="{Binding RetryCommand}" />
+          </StackPanel>
+        </Border>
+
+        <TextBlock Classes="secondary" IsVisible="{Binding ShowNoSigned}" Text="{x:Static res:Strings.FirmwareNoSigned}" />
+
+        <Border Classes="card" IsVisible="{Binding ShowList}" Padding="8">
+          <ItemsControl ItemsSource="{Binding Versions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:FirmwareItemViewModel">
+                <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" Margin="8,8">
+                  <StackPanel Spacing="2">
+                    <SelectableTextBlock Text="{Binding VersionText}" FontWeight="Medium" />
+                    <TextBlock Classes="caption" Text="{Binding DetailText}" />
+                    <TextBlock Classes="caption" IsVisible="{Binding Download.HasPartial}" Text="{Binding Download.PartialText}" />
+                  </StackPanel>
+
+                  <!-- Download: start/resume, cancel, or show/delete the verified file. -->
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="16,0,0,0">
+                    <Button Classes="accent" IsVisible="{Binding CanInstall}" Content="{x:Static res:Strings.FirmwareInstall}"
+                            Command="{Binding $parent[UserControl].((vm:FirmwarePageViewModel)DataContext).InstallCommand}" CommandParameter="{Binding}" />
+                    <Button IsVisible="{Binding Download.CanStart}" Content="{Binding Download.StartText}" Command="{Binding Download.StartCommand}" />
+                    <Button IsVisible="{Binding Download.IsRunning}" Content="{x:Static res:Strings.ActionCancel}" Command="{Binding Download.CancelCommand}" />
+                    <Button IsVisible="{Binding Download.IsDownloaded}" Content="{x:Static res:Strings.FirmwareShowInFolder}" Command="{Binding Download.ShowInFolderCommand}" />
+                    <Button IsVisible="{Binding Download.IsDownloaded}" Content="{x:Static res:Strings.ActionDelete}">
+                      <Button.Flyout>
+                        <Flyout Placement="BottomEdgeAlignedRight">
+                          <StackPanel Spacing="12" MaxWidth="300">
+                            <TextBlock Text="{x:Static res:Strings.FirmwareDeleteConfirm}" TextWrapping="Wrap" />
+                            <Button Classes="accent" HorizontalAlignment="Right" Content="{x:Static res:Strings.ActionDelete}" Click="OnConfirmDelete" />
+                          </StackPanel>
+                        </Flyout>
+                      </Button.Flyout>
+                    </Button>
+                  </StackPanel>
+
+                  <StackPanel Grid.Row="1" Grid.ColumnSpan="3" Spacing="4" Margin="0,8,0,0" IsVisible="{Binding Download.IsRunning}">
+                    <ProgressBar Minimum="0" Maximum="100" Value="{Binding Download.Percent}" />
+                    <TextBlock Classes="caption" Text="{Binding Download.ProgressText}" />
+                  </StackPanel>
+                  <ContentControl Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0" IsVisible="{Binding Download.HasError}" Content="{Binding Download.Error}" />
+
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                      <Ellipse Classes="status" VerticalAlignment="Center"
+                               Classes.ok="{Binding IsSigned}"
+                               Classes.attention="{Binding IsUnconfirmed}" />
+                      <TextBlock Text="{Binding StatusText}" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <TextBlock Classes="caption" HorizontalAlignment="Right" IsVisible="{Binding HasStatusHint}" Text="{Binding StatusHint}" />
+                    <TextBlock Classes="caption" HorizontalAlignment="Right" IsVisible="{Binding Download.IsDownloaded}" Text="{x:Static res:Strings.FirmwareDownloaded}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+
+        <!-- SHSH blobs: per device, only on the user's click (sends the ECID to Apple). -->
+        <StackPanel Spacing="8" IsVisible="{Binding ShowBlobs}">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.BlobsTitle}" />
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.BlobsText}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="{x:Static res:Strings.BlobsSave}" Command="{Binding SaveBlobsCommand}" />
+                <Button Content="{x:Static res:Strings.ActionOpenFolder}" Command="{Binding OpenBlobFolderCommand}" />
+                <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsSavingBlobs}" Text="{x:Static res:Strings.BlobsSaving}" />
+              </StackPanel>
+              <ItemsControl ItemsSource="{Binding BlobResults}" IsVisible="{Binding HasBlobResults}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:BlobRowViewModel">
+                    <Grid ColumnDefinitions="Auto,*" Margin="0,2">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding IsSaved}" Classes.attention="{Binding !IsSaved}" />
+                        <TextBlock Text="{Binding Version}" FontWeight="Medium" />
+                        <TextBlock Classes="secondary" Text="{Binding StatusText}" />
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Classes="caption" Margin="12,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Detail}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ContentControl Content="{Binding BlobError}" IsVisible="{Binding HasBlobError}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <StackPanel Spacing="4" IsVisible="{Binding HasModel}">
+          <TextBlock Classes="caption" Text="{x:Static res:Strings.FirmwareSignedHint}" TextWrapping="Wrap" />
+          <TextBlock Classes="caption" Text="{x:Static res:Strings.FirmwareSource}" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Restore: replaces the list until it is closed. -->
+      <Panel IsVisible="{Binding IsRestoring}">
+        <StackPanel Spacing="20" DataContext="{Binding Restore}" x:DataType="vm:RestoreViewModel">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="largeTitle" Text="{Binding TargetText}" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" />
+              <TextBlock Classes="secondary" Text="·" IsVisible="{Binding HasCurrentText}" />
+              <TextBlock Classes="secondary" Text="{Binding CurrentText}" IsVisible="{Binding HasCurrentText}" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Setup -->
+          <StackPanel Spacing="16" IsVisible="{Binding IsSetup}">
+            <Border Classes="card">
+              <StackPanel Spacing="12">
+                <RadioButton GroupName="restoreMode" IsChecked="{Binding KeepData}" IsEnabled="{Binding CanUpdate}">
+                  <StackPanel Spacing="2">
+                    <TextBlock Classes="headline" Text="{x:Static res:Strings.RestoreKeepData}" />
+                    <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreKeepDataHint}" />
+                  </StackPanel>
+                </RadioButton>
+                <RadioButton GroupName="restoreMode" IsChecked="{Binding Erase}">
+                  <StackPanel Spacing="2">
+                    <TextBlock Classes="headline" Text="{x:Static res:Strings.RestoreErase}" />
+                    <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreEraseHint}" />
+                  </StackPanel>
+                </RadioButton>
+                <TextBlock Classes="caption" TextWrapping="Wrap" IsVisible="{Binding ShowDowngradeHint}" Text="{x:Static res:Strings.RestoreDowngradeHint}" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <Grid ColumnDefinitions="Auto,*" >
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Top" Margin="0,0,16,0">
+                  <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding FindMyIsOff}" Classes.attention="{Binding !FindMyIsOff}" />
+                  <TextBlock Classes="headline" Text="{x:Static res:Strings.RestoreFindMyLabel}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding FindMyText}" />
+              </Grid>
+            </Border>
+
+            <CheckBox IsVisible="{Binding Erase}" IsChecked="{Binding EraseConfirmed}">
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreEraseConfirm}" />
+            </CheckBox>
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreDurationHint}" />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Classes="accent" Content="{Binding StartText}" Command="{Binding StartCommand}" />
+              <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CloseCommand}" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Running: the bar shows the current step; it pulses where idevicerestore reports nothing. -->
+          <Border Classes="card" IsVisible="{Binding IsRunning}">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="caption" Text="{Binding StepText}" />
+                  <TextBlock Classes="headline" TextWrapping="Wrap" Text="{Binding StageText}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="secondary" VerticalAlignment="Bottom" Text="{Binding PercentText}" IsVisible="{Binding ShowPercent}" />
+              </Grid>
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreNoProgressHint}" IsVisible="{Binding IsIndeterminate}" />
+                <TextBlock Grid.Column="1" Classes="caption" Margin="12,0,0,0" Text="{Binding ElapsedText}" />
+              </Grid>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.RestoreDontDisconnect}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Result -->
+          <Border Classes="card" IsVisible="{Binding IsSucceeded}">
+            <StackPanel Spacing="12">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Ellipse Classes="status ok" VerticalAlignment="Center" />
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.RestoreSucceededTitle}" />
+              </StackPanel>
+              <TextBlock TextWrapping="Wrap" Text="{Binding SucceededText}" />
+              <Button Classes="accent" HorizontalAlignment="Left" Content="{x:Static res:Strings.ActionBack}" Command="{Binding CloseCommand}" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card" IsVisible="{Binding IsFailed}">
+            <StackPanel Spacing="12">
+              <ContentControl Content="{Binding Error}" />
+              <Button HorizontalAlignment="Left" Content="{x:Static res:Strings.ActionBack}" Command="{Binding CloseCommand}" />
+            </StackPanel>
+          </Border>
+
+          <views:DetailsDisclosure IsVisible="{Binding HasLog}" Text="{Binding LogText}" />
+        </StackPanel>
+      </Panel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

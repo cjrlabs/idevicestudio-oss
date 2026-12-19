@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.BackupBrowserView"
+             x:DataType="vm:BackupBrowserViewModel">
+  <Grid RowDefinitions="Auto,*" Margin="{DynamicResource PagePadding}">
+    <!-- Header -->
+    <Grid ColumnDefinitions="Auto,*,Auto" Margin="0,0,0,16">
+      <Button VerticalAlignment="Center" Margin="0,0,16,0" Content="{x:Static res:Strings.BackupBrowserBack}" Command="{Binding CloseCommand}" />
+      <StackPanel Grid.Column="1" Spacing="2">
+        <TextBlock Classes="title" Text="{Binding Backup.Title}" />
+        <TextBlock Classes="secondary" Text="{Binding Backup.Subtitle}" />
+      </StackPanel>
+      <Button Grid.Column="2" VerticalAlignment="Center" Content="{x:Static res:Strings.ContactsOpen}" Command="{Binding ShowContactsCommand}" IsVisible="{Binding CanShowContacts}" />
+      <Button Grid.Column="2" VerticalAlignment="Center" Content="{x:Static res:Strings.ContactsBackToFiles}" Command="{Binding ShowFilesViewCommand}" IsVisible="{Binding IsContactsView}" />
+    </Grid>
+
+    <!-- Password / loading / error -->
+    <StackPanel Grid.Row="1" Spacing="16" MaxWidth="480" HorizontalAlignment="Left" IsVisible="{Binding !ShowContent}">
+      <Border Classes="card" IsVisible="{Binding NeedsPassword}">
+        <StackPanel Spacing="12">
+          <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.BackupBrowsePasswordHint}" />
+          <TextBox PasswordChar="•" PlaceholderText="{x:Static res:Strings.BackupPasswordCurrent}" Text="{Binding Password}" Width="320" HorizontalAlignment="Left" />
+          <Button Classes="accent" Content="{x:Static res:Strings.BackupBrowseOpen}" Command="{Binding OpenCommand}" IsDefault="True" />
+        </StackPanel>
+      </Border>
+      <StackPanel Spacing="8" IsVisible="{Binding IsLoading}">
+        <TextBlock Classes="secondary" Text="{x:Static res:Strings.BackupBrowseLoading}" />
+        <ProgressBar IsIndeterminate="True" Width="320" HorizontalAlignment="Left" />
+      </StackPanel>
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+    </StackPanel>
+
+    <!-- Areas left, folder view right -->
+    <!-- Contacts from the backup's address book -->
+    <Grid Grid.Row="1" RowDefinitions="Auto,*" IsVisible="{Binding IsContactsView}">
+      <StackPanel Spacing="12" Margin="0,0,0,12">
+        <Grid ColumnDefinitions="*,Auto,Auto">
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.ContactsTitle}" />
+            <TextBlock Classes="caption" Text="{Binding ContactsSummary}" />
+          </StackPanel>
+          <Button Grid.Column="1" Margin="8,0,0,0" Content="{x:Static res:Strings.ContactsExportCsv}" Command="{Binding ExportCsvCommand}" />
+          <Button Grid.Column="2" Margin="8,0,0,0" Classes="accent" Content="{x:Static res:Strings.ContactsExportVCard}" Command="{Binding ExportVCardCommand}" />
+        </Grid>
+        <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasExportMessage}" Text="{Binding ExportMessage}" />
+        <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+        <StackPanel Spacing="8" IsVisible="{Binding IsLoadingContacts}">
+          <TextBlock Classes="secondary" Text="{x:Static res:Strings.ContactsLoading}" />
+          <ProgressBar IsIndeterminate="True" Width="320" HorizontalAlignment="Left" />
+        </StackPanel>
+      </StackPanel>
+      <Border Grid.Row="1" Classes="card" Padding="0">
+        <ScrollViewer>
+          <ItemsControl ItemsSource="{Binding Contacts}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:ContactRowViewModel">
+                <StackPanel Spacing="2" Margin="16,8">
+                  <TextBlock Text="{Binding Name}" />
+                  <TextBlock Classes="caption" Text="{Binding Detail}" />
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="280,16,*" IsVisible="{Binding ShowFiles}">
+      <ListBox ItemsSource="{Binding Domains}" SelectedItem="{Binding SelectedDomain}">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="vm:BackupDomainViewModel">
+            <StackPanel Spacing="2" Margin="0,4">
+              <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Grid Grid.Column="2" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,0,0,8">
+          <Button Content="{x:Static res:Strings.BackupBrowserUp}" Command="{Binding GoUpCommand}" IsEnabled="{Binding CanGoUp}" Margin="0,0,8,0" />
+          <TextBox Grid.Column="1" PlaceholderText="{x:Static res:Strings.BackupSearchPlaceholder}" Text="{Binding SearchText}" />
+          <Button Grid.Column="2" Classes="accent" Margin="8,0,0,0" Content="{Binding ExportText}" Command="{Binding ExportCommand}" />
+        </Grid>
+        <TextBlock Grid.Row="1" Classes="secondary" Margin="0,0,0,8" TextTrimming="CharacterEllipsis" Text="{Binding LocationText}" />
+        <ListBox Grid.Row="2" x:Name="Items" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="vm:BackupItemViewModel">
+              <Grid ColumnDefinitions="*,110,150">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="secondary" Text="›" IsVisible="{Binding IsFolder}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="secondary" TextAlignment="Right" Text="{Binding SizeText}" />
+                <TextBlock Grid.Column="2" Classes="secondary" TextAlignment="Right" Text="{Binding ModifiedText}" />
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel Grid.Row="3" Spacing="8" Margin="0,8,0,0">
+          <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding HasExportMessage}" Text="{Binding ExportMessage}" />
+          <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,189 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.ToolsPageView"
+             x:DataType="vm:ToolsPageViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" Spacing="16" MaxWidth="900" HorizontalAlignment="Stretch">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavTools}" />
+        <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" IsVisible="{Binding HasDevice}" />
+      </StackPanel>
+
+      <!-- Apple drivers & services ("iTunes utility") -->
+      <Border Classes="card" DataContext="{Binding Drivers}">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.DriverToolTitle}" />
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.DriverToolIntro}" />
+            </StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Top" Margin="12,0,0,0" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding CheckCommand}" />
+          </Grid>
+          <Grid ColumnDefinitions="Auto,16,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" >
+            <TextBlock Classes="secondary" Text="{x:Static res:Strings.DriverToolService}" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+              <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding ServiceIsRunning}" Classes.error="{Binding !ServiceIsRunning}" />
+              <TextBlock Text="{Binding ServiceText}" />
+            </StackPanel>
+            <TextBlock Grid.Row="1" Classes="secondary" Margin="0,6,0,0" Text="{x:Static res:Strings.DriverToolStartType}" />
+            <TextBlock Grid.Row="1" Grid.Column="2" Margin="0,6,0,0" Text="{Binding StartTypeText}" />
+            <TextBlock Grid.Row="2" Classes="secondary" Margin="0,6,0,0" Text="{x:Static res:Strings.DriverToolConnection}" />
+            <TextBlock Grid.Row="2" Grid.Column="2" Margin="0,6,0,0" TextWrapping="Wrap" Text="{Binding MuxText}" />
+            <TextBlock Grid.Row="3" Classes="secondary" Margin="0,6,0,0" Text="{x:Static res:Strings.DriverToolVersion}" />
+            <TextBlock Grid.Row="3" Grid.Column="2" Margin="0,6,0,0" Text="{Binding AmdsVersionText}" />
+            <TextBlock Grid.Row="4" Classes="secondary" Margin="0,6,0,0" Text="{x:Static res:Strings.DriverToolProducts}" IsVisible="{Binding HasProducts}" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Margin="0,6,0,0" TextWrapping="Wrap" Text="{Binding ProductsText}" IsVisible="{Binding HasProducts}" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsWorking}">
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{Binding StepText}" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasMessage}" Text="{Binding Message}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{x:Static res:Strings.DriverToolRestart}" Command="{Binding RepairCommand}" IsEnabled="{Binding !IsWorking}" ToolTip.Tip="{x:Static res:Strings.DriverToolRestartHint}" />
+            <Button Content="{x:Static res:Strings.DriverToolReinstall}" Command="{Binding InstallCommand}" IsEnabled="{Binding !IsWorking}" ToolTip.Tip="{x:Static res:Strings.DriverToolReinstallHint}" />
+          </StackPanel>
+          <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.DriverToolAdminHint}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Activate freshly erased or restored devices -->
+      <Border Classes="card" DataContext="{Binding Activation}">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="2">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.ActivationTitle}" />
+            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.ActivationIntro}" />
+          </StackPanel>
+          <TextBlock Classes="secondary" IsVisible="{Binding !HasRows}" Text="{x:Static res:Strings.ActivationNoDevices}" />
+          <ItemsControl ItemsSource="{Binding Rows}" IsVisible="{Binding HasRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:ActivationRowViewModel">
+                <Grid ColumnDefinitions="Auto,*" Margin="0,4">
+                  <CheckBox VerticalAlignment="Top" IsChecked="{Binding IsSelected}" />
+                  <StackPanel Grid.Column="1" Spacing="2" Margin="4,4,0,0">
+                    <TextBlock Text="{Binding Title}" />
+                    <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                    <Panel IsVisible="{Binding HasStatus}">
+                      <TextBlock TextWrapping="Wrap" Text="{Binding Status}" />
+                    </Panel>
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasRows}">
+            <Button Classes="accent" Content="{Binding ActivateButtonText}" Command="{Binding ActivateCommand}" />
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" IsVisible="{Binding IsActivating}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <!-- Erase all content and settings (one or more devices) -->
+      <Border Classes="card" DataContext="{Binding Erase}">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="2">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.EraseTitle}" />
+            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.EraseIntro}" />
+          </StackPanel>
+          <TextBlock Classes="secondary" IsVisible="{Binding !HasRows}" Text="{x:Static res:Strings.EraseNoDevices}" />
+          <ItemsControl ItemsSource="{Binding Rows}" IsVisible="{Binding HasRows}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate DataType="vm:EraseRowViewModel">
+                <Grid ColumnDefinitions="Auto,*" Margin="0,4">
+                  <CheckBox VerticalAlignment="Top" IsChecked="{Binding IsSelected}" />
+                  <StackPanel Grid.Column="1" Spacing="2" Margin="4,4,0,0">
+                    <TextBlock Text="{Binding Title}" />
+                    <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                      <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding FindMyIsOff}" Classes.attention="{Binding !FindMyIsOff}" />
+                      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding FindMyText}" />
+                    </StackPanel>
+                    <Panel IsVisible="{Binding HasStatus}">
+                      <TextBlock TextWrapping="Wrap" Text="{Binding Status}" Classes.attention="{Binding Failed}" />
+                    </Panel>
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding ShowFindMyWarning}" Text="{x:Static res:Strings.EraseFindMyWarning}" />
+          <CheckBox IsChecked="{Binding Confirmed}" IsVisible="{Binding HasRows}">
+            <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.EraseConfirm}" />
+          </CheckBox>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasRows}">
+            <Button Classes="accent" Content="{Binding EraseButtonText}" Command="{Binding EraseCommand}" />
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" IsVisible="{Binding IsErasing}" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasMessage}" Text="{Binding Message}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Stop iOS updates -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.UpdateBlockTitle}" />
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockIntro}" />
+            </StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Top" Margin="12,0,0,0" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" IsVisible="{Binding IsReady}" />
+          </Grid>
+
+          <!-- State on the selected device -->
+          <TextBlock Classes="secondary" IsVisible="{Binding !HasDevice}" Text="{x:Static res:Strings.UpdateBlockNoDevice}" />
+          <TextBlock Classes="secondary" IsVisible="{Binding NeedsTrust}" Text="{x:Static res:Strings.DetailsNeedTrust}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsChecking}">
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.UpdateBlockChecking}" />
+          </StackPanel>
+          <Grid ColumnDefinitions="Auto,*,Auto" IsVisible="{Binding ShowStatus}">
+            <Panel VerticalAlignment="Top" Margin="0,6,10,0">
+              <Ellipse Classes="status ok" IsVisible="{Binding IsBlocked}" />
+              <Ellipse Classes="status" IsVisible="{Binding !IsBlocked}" />
+            </Panel>
+            <StackPanel Grid.Column="1" Spacing="2">
+              <TextBlock TextWrapping="Wrap" Text="{Binding StatusText}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding UntilText}" IsVisible="{Binding HasUntil}" />
+            </StackPanel>
+            <Button Grid.Column="2" VerticalAlignment="Top" Margin="12,0,0,0" Content="{x:Static res:Strings.UpdateBlockRemove}" Command="{Binding AskRemoveCommand}" IsVisible="{Binding ShowRemove}" />
+          </Grid>
+          <Border Classes="card" IsVisible="{Binding IsConfirmingRemove}">
+            <StackPanel Spacing="8">
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockRemoveConfirm}" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="accent" Content="{x:Static res:Strings.UpdateBlockRemove}" Command="{Binding RemoveCommand}" />
+                <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelRemoveCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsRemoving}">
+            <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" />
+            <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.UpdateBlockRemoving}" />
+          </StackPanel>
+          <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasMessage}" Text="{Binding Message}" />
+          <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+          <Separator />
+
+          <!-- Guide: the profile is installed on the device itself -->
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.UpdateBlockGuideTitle}" />
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockStep1}" />
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockStep2}" />
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockStep3}" />
+              <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateBlockStep4}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Margin="0,4,0,0" Text="{x:Static res:Strings.UpdateBlockNote}" />
+              <Button HorizontalAlignment="Left" Margin="0,4,0,0" Content="{x:Static res:Strings.UpdateBlockOpenPage}" Command="{Binding OpenGuideCommand}" ToolTip.Tip="{Binding GuideUrl}" />
+            </StackPanel>
+            <Border Grid.Column="1" Margin="24,0,0,0" VerticalAlignment="Top" Background="White" CornerRadius="8" Padding="4" Width="176" Height="176">
+              <Path Data="{Binding GuideQrCode}" Fill="Black" Stretch="Uniform" />
+            </Border>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.StartPageView"
+             x:DataType="vm:StartPageViewModel">
+  <!-- Task-based entry points: the common paths first, every tile names its outcome. -->
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="920" HorizontalAlignment="Left" Spacing="6">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.StartTitle}" />
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.StartSubtitle}" Margin="0,0,0,22" />
+
+      <!-- One tile per page; hidden tiles belong to 1.x features. -->
+      <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="12">
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Device}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDevice}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDeviceInfo}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDeviceInfoDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Content}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconContent}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskContent}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskContentDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Backup}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconBackup}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskBackup}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskBackupDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Firmware}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconFirmware}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskFirmware}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskFirmwareDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Diagnostics}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDiagnostics}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDiagnostics}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDiagnosticsDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Tools}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconTools}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskTools}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskToolsDescription}" />
+          </Grid>
+        </Button>
+        <!-- 1.x: pre-purchase report (moved with the IMEI-Tool.com integration). -->
+        <Button Classes="tile" IsVisible="False" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Tools}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconTools}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskCheckBeforeBuying}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskCheckBeforeBuyingDescription}" />
+          </Grid>
+        </Button>
+      </UniformGrid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

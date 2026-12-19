@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\IDeviceStudio.Core\IDeviceStudio.Core.csproj" />
+    <ProjectReference Include="..\IDeviceStudio.Native\IDeviceStudio.Native.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="IDeviceStudio.Backup.Tests" />
+  </ItemGroup>
+</Project>

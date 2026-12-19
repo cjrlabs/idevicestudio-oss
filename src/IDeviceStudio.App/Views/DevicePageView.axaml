@@ -1,0 +1,310 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.Views.DevicePageView"
+             x:DataType="vm:DevicePageViewModel">
+  <Panel>
+    <!-- Empty state: say what to do, nothing else. -->
+    <StackPanel IsVisible="{Binding ShowEmpty}"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="360">
+      <Path Classes="icon" Data="{StaticResource IconCable}" HorizontalAlignment="Center" Margin="0,0,0,8">
+        <Path.RenderTransform>
+          <ScaleTransform ScaleX="2" ScaleY="2" />
+        </Path.RenderTransform>
+      </Path>
+      <TextBlock Classes="title" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,12,0,0"
+                 Text="{x:Static res:Strings.DevicesNone}" />
+      <TextBlock Classes="secondary" HorizontalAlignment="Center" TextAlignment="Center"
+                 Text="{x:Static res:Strings.DevicesNoneHint}" />
+    </StackPanel>
+
+    <Panel IsVisible="{Binding Dfu.IsOpen}">
+      <views:DfuGuideView DataContext="{Binding Dfu}" />
+    </Panel>
+
+    <Panel IsVisible="{Binding ShowRawDetails}">
+      <views:RawDetailsView DataContext="{Binding RawDetails}" />
+    </Panel>
+
+    <ScrollViewer IsVisible="{Binding ShowDevice}">
+      <!-- Readable max width, left aligned; content stretches up to it. -->
+      <Grid Margin="{DynamicResource PagePadding}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="880" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+      <StackPanel Spacing="20"
+                  DataContext="{Binding Devices.Selected}" x:DataType="vm:DeviceItemViewModel">
+
+        <!-- Header: what device, which state. -->
+        <StackPanel Spacing="4">
+          <TextBlock Classes="largeTitle" Text="{Binding Title}" />
+          <TextBlock Classes="secondary" Text="{Binding HeaderSubtitle}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse Classes="status" VerticalAlignment="Center"
+                     Classes.ok="{Binding IsOk}"
+                     Classes.attention="{Binding IsAttention}"
+                     Classes.error="{Binding IsError}" />
+            <TextBlock Classes="secondary" Text="{Binding StateText}" VerticalAlignment="Center" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Below the supported iOS: say once what works, the rest is disabled where it is offered. -->
+        <Border Classes="card" IsVisible="{Binding IsLegacy}">
+          <TextBlock TextWrapping="Wrap" Text="{Binding LegacyHint}" />
+        </Border>
+
+        <!-- Quick actions (trusted devices). Restart/shut down ask once in a small flyout:
+             not destructive, but an accidental click would interrupt the user. -->
+        <StackPanel Spacing="10" IsVisible="{Binding IsOk}">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{x:Static res:Strings.ActionRefresh}"
+                    IsEnabled="{Binding CanPowerAction}"
+                    Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.RefreshDetailsCommand}"
+                    CommandParameter="{Binding}" />
+            <Button x:Name="RestartButton" Content="{x:Static res:Strings.ActionRestart}" IsEnabled="{Binding CanRestart}">
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedLeft">
+                  <StackPanel Spacing="12" MaxWidth="300">
+                    <TextBlock Text="{x:Static res:Strings.RestartConfirm}" />
+                    <Button Classes="accent" HorizontalAlignment="Right"
+                            Content="{x:Static res:Strings.ActionRestart}"
+                            Click="OnConfirmRestart" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            <Button x:Name="ShutdownButton" Content="{x:Static res:Strings.ActionShutdown}" IsEnabled="{Binding CanRestart}">
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedLeft">
+                  <StackPanel Spacing="12" MaxWidth="300">
+                    <TextBlock Text="{x:Static res:Strings.ShutdownConfirm}" />
+                    <Button Classes="accent" HorizontalAlignment="Right"
+                            Content="{x:Static res:Strings.ActionShutdown}"
+                            Click="OnConfirmShutdown" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            <!-- Not destructive (nothing is erased), but the device is unusable until it is started normally again. -->
+            <Button x:Name="EnterRecoveryButton" Content="{x:Static res:Strings.ActionEnterRecovery}" IsEnabled="{Binding CanPowerAction}">
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedLeft">
+                  <StackPanel Spacing="12" MaxWidth="300">
+                    <TextBlock Text="{x:Static res:Strings.EnterRecoveryConfirm}" TextWrapping="Wrap" />
+                    <Button Classes="accent" HorizontalAlignment="Right"
+                            Content="{x:Static res:Strings.ActionEnterRecovery}"
+                            Click="OnConfirmEnterRecovery" />
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            <Button Content="{x:Static res:Strings.ActionDfuGuide}"
+                    IsEnabled="{Binding CanOpenDfuGuide}"
+                    Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenDfuGuideCommand}"
+                    CommandParameter="{Binding}" />
+            <Button Content="{x:Static res:Strings.RawDetailsOpen}"
+                    IsVisible="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Settings.ExpertMode}"
+                    Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenRawDetailsCommand}"
+                    CommandParameter="{Binding}" />
+          </StackPanel>
+          <TextBlock Classes="secondary" IsVisible="{Binding HasPowerMessage}" Text="{Binding PowerMessage}" />
+        </StackPanel>
+
+        <!-- Guidance for every state that is not "ready". -->
+        <Border Classes="card" IsVisible="{Binding HasHint}">
+          <StackPanel Spacing="12">
+            <TextBlock Text="{Binding Hint}" />
+            <TextBlock Classes="secondary" IsVisible="{Binding HasPairingMessage}" Text="{Binding PairingMessage}" />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <!-- Leaving Recovery is the only way out the app offers; DFU needs the buttons on the device. -->
+              <Button Classes="accent"
+                      IsVisible="{Binding CanExitRecovery}"
+                      Content="{x:Static res:Strings.ActionExitRecovery}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.ExitRecoveryCommand}"
+                      CommandParameter="{Binding}" />
+              <Button IsVisible="{Binding CanOpenDfuGuide}"
+                      Content="{x:Static res:Strings.ActionDfuGuide}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).OpenDfuGuideCommand}"
+                      CommandParameter="{Binding}" />
+              <Button Classes="accent"
+                      IsVisible="{Binding CanPair}"
+                      Content="{x:Static res:Strings.ActionAskTrust}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.PairCommand}"
+                      CommandParameter="{Binding}" />
+              <Button Classes="accent"
+                      IsVisible="{Binding CanRetry}"
+                      Content="{x:Static res:Strings.ActionTryAgain}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.RetryCommand}"
+                      CommandParameter="{Binding}" />
+              <!-- While pairing: calm status text instead of a spinner, and a way out. -->
+              <TextBlock Classes="secondary" VerticalAlignment="Center"
+                         IsVisible="{Binding IsPairing}"
+                         Text="{x:Static res:Strings.PairingWaiting}" />
+              <Button IsVisible="{Binding IsPairing}"
+                      Content="{x:Static res:Strings.ActionCancel}"
+                      Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.CancelPairingCommand}"
+                      CommandParameter="{Binding}" />
+            </StackPanel>
+            <TextBlock Classes="secondary" IsVisible="{Binding HasPowerMessage}" Text="{Binding PowerMessage}" />
+            <views:DetailsDisclosure IsVisible="{Binding HasErrorDetails}" Text="{Binding ErrorDetails}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Overview -->
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionOverview}" />
+          <Border Classes="card">
+            <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+              <Grid.Styles>
+                <Style Selector="TextBlock">
+                  <Setter Property="Margin" Value="0,6" />
+                </Style>
+              </Grid.Styles>
+              <TextBlock Grid.Row="0" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldName}" />
+              <SelectableTextBlock Grid.Row="0" Grid.Column="1" Margin="0,6" Text="{Binding ModelName}" />
+              <!-- Capacity needs trust (storage values); hidden until then instead of a dash. -->
+              <TextBlock Grid.Row="1" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldCapacity}" IsVisible="{Binding HasDetails}" />
+              <SelectableTextBlock Grid.Row="1" Grid.Column="1" Margin="0,6" Text="{Binding CapacityText}" IsVisible="{Binding HasDetails}" />
+              <TextBlock Grid.Row="2" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldChip}" />
+              <SelectableTextBlock Grid.Row="2" Grid.Column="1" Margin="0,6" Text="{Binding Chip}" />
+              <!-- iOS is not running in Recovery/DFU: no version to show. -->
+              <TextBlock Grid.Row="3" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldIos}" IsVisible="{Binding HasSystemVersion}" />
+              <SelectableTextBlock Grid.Row="3" Grid.Column="1" Margin="0,6" Text="{Binding ProductVersion}" IsVisible="{Binding HasSystemVersion}" />
+              <TextBlock Grid.Row="4" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldBuild}" IsVisible="{Binding HasSystemVersion}" />
+              <SelectableTextBlock Grid.Row="4" Grid.Column="1" Margin="0,6" Text="{Binding BuildVersion}" IsVisible="{Binding HasSystemVersion}" />
+              <TextBlock Grid.Row="5" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldModel}" />
+              <SelectableTextBlock Grid.Row="5" Grid.Column="1" Margin="0,6" Text="{Binding ProductType}" />
+              <TextBlock Grid.Row="6" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldHardware}" />
+              <SelectableTextBlock Grid.Row="6" Grid.Column="1" Margin="0,6" Text="{Binding HardwareModel}" />
+            </Grid>
+          </Border>
+        </StackPanel>
+
+        <!-- Without trust: say what becomes available instead of showing empty rows. -->
+        <TextBlock Classes="secondary" IsVisible="{Binding NeedsTrust}" Text="{x:Static res:Strings.DetailsNeedTrust}" />
+        <TextBlock Classes="secondary" IsVisible="{Binding ShowDetailsLoading}" Text="{x:Static res:Strings.DetailsLoading}" />
+        <StackPanel Spacing="12" IsVisible="{Binding ShowDetailsFailed}">
+          <TextBlock Classes="secondary" Text="{x:Static res:Strings.DetailsFailed}" />
+          <Button Content="{x:Static res:Strings.ActionRefresh}"
+                  Command="{Binding $parent[UserControl].((vm:DevicePageViewModel)DataContext).Devices.RefreshDetailsCommand}"
+                  CommandParameter="{Binding}" />
+        </StackPanel>
+
+        <StackPanel Spacing="20" IsVisible="{Binding HasDetails}">
+          <!-- Security first: the one value that matters most before buying or erasing. -->
+          <StackPanel Spacing="8">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionSecurity}" />
+            <Border Classes="card">
+              <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto">
+                <TextBlock Classes="secondary" Margin="0,6" Text="{x:Static res:Strings.DeviceFieldFindMy}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="0,6">
+                  <Ellipse Classes="status" VerticalAlignment="Center"
+                           Classes.attention="{Binding FindMyIsOn}"
+                           Classes.ok="{Binding FindMyIsOff}" />
+                  <TextBlock Text="{Binding FindMyText}" FontWeight="Medium" />
+                </StackPanel>
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="caption" Margin="0,0,0,6"
+                           IsVisible="{Binding HasFindMyHint}" Text="{Binding FindMyHint}" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <StackPanel Spacing="8">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionIdentity}" />
+            <Border Classes="card">
+              <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                <Grid.Styles>
+                  <Style Selector="TextBlock">
+                    <Setter Property="Margin" Value="0,6" />
+                  </Style>
+                </Grid.Styles>
+              <TextBlock Grid.Row="0" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldSerial}" />
+              <SelectableTextBlock Grid.Row="0" Grid.Column="1" Margin="0,6" Text="{Binding SerialNumber}" />
+              <TextBlock Grid.Row="1" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldModelNumber}" />
+              <SelectableTextBlock Grid.Row="1" Grid.Column="1" Margin="0,6" Text="{Binding ModelNumber}" />
+              <TextBlock Grid.Row="2" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldImei}" IsVisible="{Binding HasImei}" />
+              <SelectableTextBlock Grid.Row="2" Grid.Column="1" Margin="0,6" Text="{Binding Imei}" IsVisible="{Binding HasImei}" />
+              <TextBlock Grid.Row="3" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldImei2}" IsVisible="{Binding HasImei2}" />
+              <SelectableTextBlock Grid.Row="3" Grid.Column="1" Margin="0,6" Text="{Binding Imei2}" IsVisible="{Binding HasImei2}" />
+              <TextBlock Grid.Row="4" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldActivation}" />
+              <SelectableTextBlock Grid.Row="4" Grid.Column="1" Margin="0,6" Text="{Binding Activation}" />
+              <TextBlock Grid.Row="5" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldWifi}" />
+              <SelectableTextBlock Grid.Row="5" Grid.Column="1" Margin="0,6" Text="{Binding WifiAddress}" />
+              <TextBlock Grid.Row="6" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldBluetooth}" />
+              <SelectableTextBlock Grid.Row="6" Grid.Column="1" Margin="0,6" Text="{Binding BluetoothAddress}" />
+              <TextBlock Grid.Row="7" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldManufactured}" IsVisible="{Binding HasManufactureDate}" />
+              <TextBlock Grid.Row="7" Grid.Column="1" Margin="0,6" Text="{Binding ManufactureDateText}" IsVisible="{Binding HasManufactureDate}"
+                         ToolTip.Tip="{x:Static res:Strings.DeviceManufacturedTip}" />
+              <TextBlock Grid.Row="8" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldJailbreak}" IsVisible="{Binding HasJailbreakSigns}" />
+              <TextBlock Grid.Row="8" Grid.Column="1" Margin="0,6" TextWrapping="Wrap" Text="{Binding JailbreakText}" IsVisible="{Binding HasJailbreakSigns}" />
+              </Grid>
+            </Border>
+          </StackPanel>
+
+          <!-- One grid for both cards so they share a row height. -->
+          <Grid ColumnDefinitions="*,20,*" RowDefinitions="Auto,8,*">
+            <TextBlock Grid.Column="0" Classes="headline" Text="{x:Static res:Strings.DeviceSectionStorage}" />
+            <TextBlock Grid.Column="2" Classes="headline" Text="{x:Static res:Strings.DeviceSectionBattery}" />
+            <Border Grid.Row="2" Grid.Column="0" Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Text="{Binding StorageUsedText}" FontWeight="Medium" />
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding StorageUsedPercent}" Height="6" MinHeight="6"
+                             CornerRadius="3" Foreground="{DynamicResource AccentBrush}" IsVisible="{Binding HasStorage}" />
+                <TextBlock Classes="caption" Text="{Binding StorageFreeText}" />
+              </StackPanel>
+            </Border>
+            <Border Grid.Row="2" Grid.Column="2" Classes="card">
+              <Grid ColumnDefinitions="Auto,16,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                <Grid.Styles>
+                  <Style Selector="TextBlock">
+                    <Setter Property="Margin" Value="0,3" />
+                  </Style>
+                </Grid.Styles>
+                <TextBlock Grid.Row="0" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldCharge}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding BatteryText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="1" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldBatteryHealth}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding BatteryHealthText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Classes="caption" Margin="0,0,0,3"
+                           IsVisible="{Binding HasBatteryCapacity}" Text="{Binding BatteryCapacityText}" />
+                <TextBlock Grid.Row="3" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldCycles}" />
+                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding BatteryCyclesText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="4" Classes="secondary" Text="{x:Static res:Strings.DeviceFieldTemperature}" />
+                <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding BatteryTemperatureText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="5" Grid.ColumnSpan="3" Classes="caption" TextWrapping="Wrap" Margin="0,8,0,0"
+                           IsVisible="{Binding BatteryNeedsUnlock}" Text="{x:Static res:Strings.BatteryNeedsUnlock}" />
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Port & power: what the device is plugged into. Values are read with the details (refresh to update). -->
+          <StackPanel Spacing="8" IsVisible="{Binding HasPower}">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceSectionPower}" />
+            <Border Classes="card">
+              <Grid ColumnDefinitions="Auto,16,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                <Grid.Styles>
+                  <Style Selector="TextBlock">
+                    <Setter Property="Margin" Value="0,3" />
+                  </Style>
+                </Grid.Styles>
+                <TextBlock Grid.Row="0" Classes="secondary" Text="{x:Static res:Strings.PowerFieldPort}" />
+                <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding PortText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="1" Classes="secondary" Text="{x:Static res:Strings.PowerFieldSource}" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding PowerSourceText}" FontWeight="Medium" />
+                <TextBlock Grid.Row="2" Classes="secondary" Text="{x:Static res:Strings.PowerFieldRating}" IsVisible="{Binding HasPowerRating}" />
+                <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding PowerRatingText}" FontWeight="Medium" IsVisible="{Binding HasPowerRating}" />
+                <TextBlock Grid.Row="3" Classes="secondary" Text="{x:Static res:Strings.PowerFieldAdapter}" IsVisible="{Binding HasAdapterName}" />
+                <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding AdapterNameText}" FontWeight="Medium" IsVisible="{Binding HasAdapterName}" />
+                <TextBlock Grid.Row="4" Classes="secondary" Text="{x:Static res:Strings.PowerFieldState}" />
+                <TextBlock Grid.Row="4" Grid.Column="2" Text="{Binding ChargingStateText}" FontWeight="Medium" TextWrapping="Wrap" />
+              </Grid>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Panel>
+</UserControl>

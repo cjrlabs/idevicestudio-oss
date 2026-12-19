@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.PlaceholderPageView"
+             x:DataType="vm:PlaceholderPageViewModel">
+  <StackPanel Margin="{DynamicResource PagePadding}" Spacing="6" HorizontalAlignment="Left">
+    <TextBlock Classes="largeTitle" Text="{Binding Title}" />
+    <TextBlock Classes="secondary" Text="{x:Static res:Strings.PlaceholderBody}" />
+  </StackPanel>
+</UserControl>

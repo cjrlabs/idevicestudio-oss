@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+
+# Local reference material – do not commit
+# Configuration profiles (Apple-signed profiles must not be redistributed)
+*.mobileconfig
+# Local API reference export (contains account data)
+imei-tool.com api docs/
+
+# Native libs are fetched by script from the pinned release
+native/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+artifacts/
+TestResults/
+
+# Update signing key: never commit
+update-signing.key
+*.pem

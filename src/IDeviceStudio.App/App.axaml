@@ -1,0 +1,30 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.App"
+             RequestedThemeVariant="Default">
+  <!-- Default = follow the Windows light/dark setting. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://IDeviceStudio/Styles/Tokens.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <!-- One look for every error: what failed, what to do, technical text folded away. -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:UserError">
+      <StackPanel Spacing="6">
+        <TextBlock Text="{Binding Message}" TextWrapping="Wrap" />
+        <TextBlock Classes="secondary" Text="{Binding Hint}" TextWrapping="Wrap" IsVisible="{Binding HasHint}" />
+        <views:DetailsDisclosure Text="{Binding Details}" IsVisible="{Binding HasDetails}" />
+      </StackPanel>
+    </DataTemplate>
+  </Application.DataTemplates>
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://IDeviceStudio/Styles/Controls.axaml" />
+  </Application.Styles>
+</Application>

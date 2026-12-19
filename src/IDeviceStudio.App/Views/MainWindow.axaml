@@ -1,0 +1,170 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="using:IDeviceStudio.App.ViewModels"
+        xmlns:views="using:IDeviceStudio.App.Views"
+        xmlns:res="using:IDeviceStudio.App.Resources"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+        x:Class="IDeviceStudio.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{x:Static res:Strings.AppTitle}"
+        Icon="/Assets/app.ico"
+        Width="1100" Height="720" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBrush}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:StartPageViewModel">
+      <views:StartPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DevicePageViewModel">
+      <views:DevicePageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DiagnosticsPageViewModel">
+      <views:DiagnosticsPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsPageViewModel">
+      <views:SettingsPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:FirmwarePageViewModel">
+      <views:FirmwarePageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ContentPageViewModel">
+      <views:ContentPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ToolsPageViewModel">
+      <views:ToolsPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:BackupPageViewModel">
+      <views:BackupPageView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PlaceholderPageViewModel">
+      <views:PlaceholderPageView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="232,*">
+
+    <!-- Sidebar: device switcher on top (the thing you work on), then the areas. -->
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" Padding="12,20,12,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="10,0,10,20">
+          <Path Data="{StaticResource LogoMark}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform"
+                Width="22" Height="22" VerticalAlignment="Center" />
+          <TextBlock Classes="headline" VerticalAlignment="Center" Text="{x:Static res:Strings.AppTitle}" />
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Top" Classes="sectionHeader" Margin="10,0,10,6"
+                   Text="{x:Static res:Strings.SidebarDevices}" />
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+          <TextBlock Classes="caption" Margin="10,4,10,4"
+                     IsVisible="{Binding !Devices.HasDevices}"
+                     Text="{x:Static res:Strings.DevicesNone}" />
+          <ListBox Classes="devices"
+                   ItemsSource="{Binding Devices.Items}"
+                   SelectedItem="{Binding Devices.Selected}"
+                   IsVisible="{Binding Devices.HasDevices}"
+                   Tapped="OnDeviceTapped">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem" x:DataType="vm:DeviceItemViewModel">
+                <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="vm:DeviceItemViewModel">
+                <Grid ColumnDefinitions="Auto,*,Auto">
+                  <Path Grid.Column="0" Classes="icon" Data="{StaticResource IconDevice}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                    <TextBlock Classes="caption" Text="{Binding Subtitle}" ToolTip.Tip="{Binding Subtitle}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                  </StackPanel>
+                  <Ellipse Grid.Column="2" Classes="status" VerticalAlignment="Center"
+                           Classes.ok="{Binding IsOk}"
+                           Classes.attention="{Binding IsAttention}"
+                           Classes.error="{Binding IsError}"
+                           ToolTip.Tip="{Binding StateText}" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+
+        <!-- Quiet hint when an update is ready; the details live in Settings. -->
+        <Button DockPanel.Dock="Bottom" Classes="accent" HorizontalAlignment="Stretch" Margin="0,12,0,0"
+                IsVisible="{Binding Updates.HasUpdate}" Command="{Binding ShowUpdatesCommand}"
+                Content="{x:Static res:Strings.UpdateSidebarHint}" />
+
+        <!-- Order must match the AppPage enum. Pages without content yet are hidden (not removed), so the
+             indices stay in step; show them again together with their page. -->
+        <ListBox Classes="nav" SelectedIndex="{Binding SelectedPageIndex}">
+          <!-- A plain StackPanel: the default VirtualizingStackPanel sets IsVisible on the items itself. -->
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconStart}" />
+              <TextBlock Text="{x:Static res:Strings.NavStart}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconDevice}" />
+              <TextBlock Text="{x:Static res:Strings.NavDevice}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconDiagnostics}" />
+              <TextBlock Text="{x:Static res:Strings.NavDiagnostics}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconContent}" />
+              <TextBlock Text="{x:Static res:Strings.NavContent}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconBackup}" />
+              <TextBlock Text="{x:Static res:Strings.NavBackup}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconFirmware}" />
+              <TextBlock Text="{x:Static res:Strings.NavFirmware}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconTools}" />
+              <TextBlock Text="{x:Static res:Strings.NavTools}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconSettings}" />
+              <TextBlock Text="{x:Static res:Strings.NavSettings}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <!-- Content: calm cross-fade between pages (dropped when Windows animations are off). -->
+    <TransitioningContentControl Grid.Column="1" x:Name="PageHost" Content="{Binding CurrentPage}">
+      <TransitioningContentControl.PageTransition>
+        <CrossFade Duration="0:0:0.15" />
+      </TransitioningContentControl.PageTransition>
+    </TransitioningContentControl>
+
+    <!-- First run / driver problem: over the pages, the sidebar stays usable (Settings, "Later"). -->
+    <views:DriverSetupView Grid.Column="1" DataContext="{Binding DriverSetup}" IsVisible="{Binding IsVisible}" />
+  </Grid>
+</Window>

@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             x:Class="IDeviceStudio.App.Views.FilesView"
+             x:DataType="vm:FilesViewModel">
+  <Grid RowDefinitions="Auto,*">
+    <StackPanel Spacing="12" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
+        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" MinWidth="220" VerticalAlignment="Center">
+          <ComboBox.ItemTemplate>
+            <DataTemplate DataType="vm:FileSourceViewModel">
+              <TextBlock Text="{Binding Title}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Grid.Column="1" Margin="8,0,0,0" Content="{x:Static res:Strings.BackupBrowserUp}" Command="{Binding GoUpCommand}" IsEnabled="{Binding CanGoUp}" />
+        <Button Grid.Column="3" Margin="8,0,0,0" Content="{x:Static res:Strings.FilesUpload}" Command="{Binding UploadCommand}" />
+        <Button Grid.Column="4" Margin="8,0,0,0" Content="{x:Static res:Strings.FilesDelete}" Command="{Binding AskDeleteCommand}" />
+        <Button Grid.Column="5" Margin="8,0,0,0" Classes="accent" Content="{Binding DownloadText}" Command="{Binding DownloadCommand}" />
+      </Grid>
+      <TextBlock Classes="secondary" TextTrimming="CharacterEllipsis" Text="{Binding LocationText}" />
+      <Border Classes="card" IsVisible="{Binding IsConfirmingDelete}">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{Binding DeleteText}" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+            <Button Classes="accent" Content="{x:Static res:Strings.FilesDeleteNow}" Command="{Binding DeleteCommand}" />
+            <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelDeleteCommand}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding IsBusy}">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="8">
+            <TextBlock Text="{Binding Progress}" />
+            <ProgressBar IsIndeterminate="True" />
+          </StackPanel>
+          <Button Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center" Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelTransferCommand}" />
+        </Grid>
+      </Border>
+      <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasMessage}">
+        <Ellipse Classes="status ok" VerticalAlignment="Top" Margin="0,6,10,0" />
+        <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding Message}" />
+      </Grid>
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="1" Spacing="8" IsVisible="{Binding IsLoading}">
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.FilesLoading}" />
+      <ProgressBar IsIndeterminate="True" Width="320" HorizontalAlignment="Left" />
+    </StackPanel>
+
+    <ListBox Grid.Row="1" x:Name="List" IsVisible="{Binding ShowList}" ItemsSource="{Binding Entries}"
+             SelectedItems="{Binding SelectedEntries}" SelectionMode="Multiple">
+      <ListBox.ItemTemplate>
+        <DataTemplate DataType="vm:FileEntryViewModel">
+          <Grid ColumnDefinitions="*,110,150">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+              <TextBlock Classes="secondary" Text="›" IsVisible="{Binding IsDirectory}" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Classes="secondary" TextAlignment="Right" Text="{Binding SizeText}" />
+            <TextBlock Grid.Column="2" Classes="secondary" TextAlignment="Right" Text="{Binding ModifiedText}" />
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </Grid>
+</UserControl>

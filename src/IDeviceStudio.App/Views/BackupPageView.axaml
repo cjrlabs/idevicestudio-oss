@@ -1,0 +1,204 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.Views.BackupPageView"
+             x:DataType="vm:BackupPageViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:BackupBrowserViewModel">
+      <views:BackupBrowserView />
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <Panel>
+    <ContentControl Content="{Binding Browser}" IsVisible="{Binding IsBrowsing}" />
+
+    <ScrollViewer IsVisible="{Binding !IsBrowsing}">
+      <Grid Margin="{DynamicResource PagePadding}">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MaxWidth="720" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <StackPanel Spacing="20">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavBackup}" />
+            <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" IsVisible="{Binding HasDevice}" />
+          </StackPanel>
+
+          <!-- No device: creating and restoring need one, browsing does not. -->
+          <StackPanel Spacing="4" IsVisible="{Binding !HasDevice}">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DevicesNone}" />
+            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.BackupNoDeviceHint}" />
+          </StackPanel>
+
+          <TextBlock Classes="secondary" IsVisible="{Binding NeedsTrust}" Text="{x:Static res:Strings.DetailsNeedTrust}" />
+          <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding IsLegacyDevice}" Text="{x:Static res:Strings.BackupLegacyHint}" />
+
+          <!-- Before starting: what exists, what to expect. -->
+          <Border Classes="card" IsVisible="{Binding CanBackup}">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.BackupIntro}" />
+              <StackPanel Spacing="4">
+                <TextBlock IsVisible="{Binding HasLastBackup}" Text="{Binding LastBackupText}" />
+                <TextBlock IsVisible="{Binding NoBackupYet}" Text="{x:Static res:Strings.BackupNone}" />
+                <TextBlock Classes="secondary" IsVisible="{Binding HasEstimate}" Text="{Binding EstimateText}" />
+                <TextBlock Classes="secondary" Text="{Binding FreeText}" />
+              </StackPanel>
+              <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding SpaceWarning}">
+                <Ellipse Classes="status attention" VerticalAlignment="Top" Margin="0,6,10,0" />
+                <TextBlock Grid.Column="1" Text="{x:Static res:Strings.BackupSpaceWarning}" />
+              </Grid>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="accent" Content="{x:Static res:Strings.BackupStart}" Command="{Binding StartCommand}" />
+                <Button Content="{x:Static res:Strings.ActionOpenFolder}" Command="{Binding OpenFolderCommand}" />
+              </StackPanel>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{Binding Location}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Restore: destructive. Explicit confirmation; blocked while Find My is on (iOS refuses anyway). -->
+          <Border Classes="card" IsVisible="{Binding ShowRestoreCard}">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.BackupRestoreTitle}" />
+              <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.BackupRestoreIntro}" />
+              <Button Content="{x:Static res:Strings.BackupRestoreMore}" Command="{Binding OpenRestoreCommand}" IsVisible="{Binding CanOfferRestore}" />
+              <StackPanel Spacing="10" IsVisible="{Binding ShowRestoreForm}">
+                <ComboBox ItemsSource="{Binding Backups}" SelectedItem="{Binding RestoreSource}" MinWidth="320">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate DataType="vm:BackupRowViewModel">
+                      <StackPanel Spacing="2">
+                        <TextBlock Text="{Binding Title}" />
+                        <TextBlock Classes="caption" Text="{Binding Subtitle}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock TextWrapping="Wrap" Text="{Binding RestoreText}" />
+                <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding SourceTooNew}">
+                  <Ellipse Classes="status attention" VerticalAlignment="Top" Margin="0,6,10,0" />
+                  <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding SourceTooNewText}" />
+                </Grid>
+                <Grid ColumnDefinitions="Auto,*">
+                  <Ellipse Classes="status" Classes.attention="{Binding FindMyBlocks}" Classes.ok="{Binding !FindMyBlocks}" VerticalAlignment="Top" Margin="0,6,10,0" />
+                  <TextBlock Grid.Column="1" TextWrapping="Wrap" Text="{Binding FindMyText}" />
+                </Grid>
+                <TextBox PasswordChar="•" PlaceholderText="{x:Static res:Strings.BackupPasswordCurrent}" IsVisible="{Binding RestoreNeedsPassword}"
+                         Text="{Binding RestorePassword}" Width="320" HorizontalAlignment="Left" />
+                <CheckBox IsChecked="{Binding RestoreConfirmed}" IsEnabled="{Binding !FindMyBlocks}">
+                  <TextBlock TextWrapping="Wrap" Text="{x:Static res:Strings.BackupRestoreConfirm}" />
+                </CheckBox>
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{x:Static res:Strings.BackupRestoreStart}" Command="{Binding StartRestoreCommand}" />
+                  <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CloseRestoreCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <!-- Encryption: on/off and password. Passwords are never stored or logged. -->
+          <Border Classes="card" IsVisible="{Binding HasEncryption}">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.BackupEncryptionTitle}" />
+              <TextBlock Text="{Binding EncryptionText}" />
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding ShowEncryptionActions}">
+                <Button Content="{x:Static res:Strings.BackupEncryptEnableMore}" Command="{Binding ShowEnableCommand}" IsVisible="{Binding IsEncryptionOff}" />
+                <Button Content="{x:Static res:Strings.BackupPasswordChangeMore}" Command="{Binding ShowChangeCommand}" IsVisible="{Binding IsEncryptionOn}" />
+                <Button Content="{x:Static res:Strings.BackupEncryptDisableMore}" Command="{Binding ShowDisableCommand}" IsVisible="{Binding IsEncryptionOn}" />
+              </StackPanel>
+
+              <StackPanel Spacing="8" IsVisible="{Binding HasForm}" MaxWidth="420" HorizontalAlignment="Left">
+                <TextBlock Classes="secondary" TextWrapping="Wrap" IsVisible="{Binding NeedsNew}" Text="{x:Static res:Strings.BackupEncryptWarning}" />
+                <TextBox PasswordChar="•" PlaceholderText="{x:Static res:Strings.BackupPasswordCurrent}" IsVisible="{Binding NeedsCurrent}"
+                         Text="{Binding CurrentPassword}" Width="320" HorizontalAlignment="Left" />
+                <TextBox PasswordChar="•" PlaceholderText="{x:Static res:Strings.BackupPasswordNew}" IsVisible="{Binding NeedsNew}"
+                         Text="{Binding NewPassword}" Width="320" HorizontalAlignment="Left" />
+                <TextBox PasswordChar="•" PlaceholderText="{x:Static res:Strings.BackupPasswordConfirm}" IsVisible="{Binding NeedsNew}"
+                         Text="{Binding ConfirmPassword}" Width="320" HorizontalAlignment="Left" />
+                <TextBlock Classes="secondary" Foreground="{DynamicResource ErrorBrush}" IsVisible="{Binding PasswordsDiffer}" Text="{x:Static res:Strings.BackupPasswordsDiffer}" />
+                <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.BackupPasscodeConfirmHint}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{Binding ApplyText}" Command="{Binding ApplyEncryptionCommand}" />
+                  <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelFormCommand}" IsEnabled="{Binding !IsApplying}" />
+                  <TextBlock Classes="secondary" VerticalAlignment="Center" IsVisible="{Binding IsApplying}" Text="{x:Static res:Strings.BackupPasswordApplying}" />
+                </StackPanel>
+              </StackPanel>
+
+              <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding HasPasswordMessage}">
+                <Ellipse Classes="status ok" VerticalAlignment="Top" Margin="0,6,10,0" />
+                <TextBlock Grid.Column="1" Text="{Binding PasswordMessage}" />
+              </Grid>
+              <ContentControl Content="{Binding PasswordError}" IsVisible="{Binding HasPasswordError}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Running -->
+          <Border Classes="card" IsVisible="{Binding IsRunning}">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="headline" Text="{Binding PhaseText}" />
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="secondary" Text="{Binding ElapsedText}" />
+                <TextBlock Grid.Column="1" Classes="secondary" Text="{Binding PercentText}" />
+              </Grid>
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.BackupPasscodeHint}" />
+              <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelCommand}" IsVisible="{Binding CanCancel}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Result -->
+          <Border Classes="card" IsVisible="{Binding IsSucceeded}">
+            <Grid ColumnDefinitions="Auto,*">
+              <Ellipse Classes="status ok" VerticalAlignment="Top" Margin="0,6,10,0" />
+              <TextBlock Grid.Column="1" Text="{Binding ResultText}" />
+            </Grid>
+          </Border>
+          <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+          <views:DetailsDisclosure IsVisible="{Binding HasLog}" Text="{Binding LogText}" />
+
+          <!-- All backups in the backup folder, also of other devices. -->
+          <StackPanel Spacing="8" IsVisible="{Binding HasBackups}">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.BackupListTitle}" />
+            <Border Classes="card" Padding="0">
+              <ItemsControl ItemsSource="{Binding Backups}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate DataType="vm:BackupRowViewModel">
+                    <StackPanel Spacing="8" Margin="16,10">
+                      <Grid ColumnDefinitions="*,Auto">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
+                          <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="{Binding Title}" />
+                            <TextBlock Classes="caption" VerticalAlignment="Center" IsVisible="{Binding IsEncrypted}" Text="{x:Static res:Strings.BackupEncryptedBadge}" />
+                          </StackPanel>
+                          <TextBlock Classes="secondary" Text="{Binding Subtitle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding ShowActions}">
+                          <Button Content="{x:Static res:Strings.BackupBrowse}"
+                                  Command="{Binding $parent[UserControl].((vm:BackupPageViewModel)DataContext).BrowseCommand}" CommandParameter="{Binding}" />
+                          <Button Content="{x:Static res:Strings.BackupDelete}"
+                                  Command="{Binding $parent[UserControl].((vm:BackupPageViewModel)DataContext).AskDeleteCommand}" CommandParameter="{Binding}" />
+                        </StackPanel>
+                        <ProgressBar Grid.Column="1" IsIndeterminate="True" Width="120" VerticalAlignment="Center" IsVisible="{Binding IsDeleting}" />
+                      </Grid>
+                      <Panel IsVisible="{Binding IsConfirmingDelete}">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Text="{x:Static res:Strings.BackupDeleteConfirm}" />
+                          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+                            <Button Classes="accent" Content="{x:Static res:Strings.BackupDeleteNow}"
+                                    Command="{Binding $parent[UserControl].((vm:BackupPageViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}" />
+                            <Button Content="{x:Static res:Strings.ActionCancel}"
+                                    Command="{Binding $parent[UserControl].((vm:BackupPageViewModel)DataContext).CancelDeleteCommand}" CommandParameter="{Binding}" />
+                          </StackPanel>
+                        </Grid>
+                      </Panel>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </ScrollViewer>
+  </Panel>
+</UserControl>

@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:views="using:IDeviceStudio.App.Views"
+             x:Class="IDeviceStudio.App.Views.DfuGuideView"
+             x:DataType="vm:DfuGuideViewModel">
+  <UserControl.Styles>
+    <!-- Schematic device: buttons light up in the accent colour while they are to be held. -->
+    <Style Selector="Border.key">
+      <Setter Property="Background" Value="{DynamicResource TextTertiaryBrush}" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.key.active">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.homeKey">
+      <Setter Property="Width" Value="26" />
+      <Setter Property="Height" Value="26" />
+      <Setter Property="CornerRadius" Value="13" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextTertiaryBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Transitions">
+        <Transitions>
+          <BrushTransition Property="Background" Duration="0:0:0.15" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+        </Transitions>
+      </Setter>
+    </Style>
+    <Style Selector="Border.homeKey.active">
+      <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+    <Style Selector="Border.body">
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="BorderBrush" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <!-- Own line heights: the global TextBlock style sets 20 px, which clips larger text. -->
+    <Style Selector="TextBlock.countdown">
+      <Setter Property="FontSize" Value="28" />
+      <Setter Property="LineHeight" Value="36" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.instruction">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="LineHeight" Value="25" />
+    </Style>
+    <Style Selector="TextBlock.release">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="LineHeight" Value="25" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <Grid Margin="{DynamicResource PagePadding}">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" MaxWidth="620" />
+        <ColumnDefinition Width="Auto" />
+      </Grid.ColumnDefinitions>
+
+      <StackPanel Spacing="20">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.DfuTitle}" />
+          <TextBlock Classes="secondary" Text="{Binding DeviceName}" />
+        </StackPanel>
+
+        <!-- Setup: what will happen, all steps to read before starting. -->
+        <StackPanel Spacing="16" IsVisible="{Binding IsSetup}">
+          <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.DfuIntro}" />
+          <StackPanel Spacing="6" IsVisible="{Binding NeedsLayoutChoice}">
+            <TextBlock Text="{x:Static res:Strings.DfuChooseLayout}" />
+            <ComboBox ItemsSource="{Binding LayoutChoices}" SelectedItem="{Binding SelectedLayout}" MinWidth="320">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:DfuLayoutChoice">
+                  <TextBlock Text="{Binding Name}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+          </StackPanel>
+          <Border Classes="card" IsVisible="{Binding HasLayout}">
+            <ItemsControl ItemsSource="{Binding Overview}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Margin="0,4" TextWrapping="Wrap" Text="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="{x:Static res:Strings.ActionStart}" Command="{Binding StartCommand}" />
+            <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CloseCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Get ready: short countdown. -->
+        <Border Classes="card" IsVisible="{Binding IsGetReady}">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="instruction" Text="{Binding Instruction}" />
+            <TextBlock Classes="countdown" Text="{Binding SecondsText}" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding StepPercent}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Running: one instruction at a time. -->
+        <StackPanel Spacing="12" IsVisible="{Binding IsRunning}">
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="caption" Text="{Binding StepCounter}" />
+              <TextBlock Classes="release" IsVisible="{Binding HasReleaseHint}" Text="{Binding ReleaseHint}" />
+              <TextBlock Classes="instruction" Text="{Binding Instruction}" />
+              <TextBlock Classes="countdown" Text="{Binding SecondsText}" />
+              <ProgressBar Minimum="0" Maximum="100" Value="{Binding StepPercent}" IsVisible="{Binding IsTimed}" />
+            </StackPanel>
+          </Border>
+          <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CancelCommand}" />
+        </StackPanel>
+
+        <!-- Result -->
+        <StackPanel Spacing="12" IsVisible="{Binding IsSucceeded}">
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <Grid ColumnDefinitions="Auto,*">
+                <Ellipse Classes="status ok" VerticalAlignment="Center" Margin="0,0,10,0" />
+                <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.StateDfu}" />
+              </Grid>
+              <TextBlock TextWrapping="Wrap" Text="{Binding ResultText}" />
+              <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.DfuLeaveHint}" />
+            </StackPanel>
+          </Border>
+          <Button Classes="accent" Content="{x:Static res:Strings.ActionDone}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+
+        <StackPanel Spacing="12" IsVisible="{Binding IsFailed}">
+          <Border Classes="card">
+            <Grid ColumnDefinitions="Auto,*">
+              <Ellipse Classes="status attention" VerticalAlignment="Top" Margin="0,6,10,0" />
+              <TextBlock Grid.Column="1" Text="{Binding ResultText}" />
+            </Grid>
+          </Border>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="accent" Content="{x:Static res:Strings.ActionTryAgain}" Command="{Binding StartCommand}" />
+            <Button Content="{x:Static res:Strings.ActionCancel}" Command="{Binding CloseCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <views:DetailsDisclosure IsVisible="{Binding HasDetails}" Text="{Binding DetailsText}" />
+      </StackPanel>
+
+      <!-- Picture -->
+      <Panel Grid.Column="1" Margin="40,84,0,0" VerticalAlignment="Top" IsVisible="{Binding ShowPicture}">
+        <Canvas Width="140" Height="250" IsVisible="{Binding IsPhone}">
+          <Border Classes="body" Canvas.Left="10" Canvas.Top="5" Width="120" Height="236" CornerRadius="22" />
+          <Border Classes="key" Classes.active="{Binding VolumeUpActive}" Canvas.Left="6" Canvas.Top="70" Width="4" Height="30" />
+          <Border Classes="key" Classes.active="{Binding VolumeDownActive}" Canvas.Left="6" Canvas.Top="108" Width="4" Height="30" />
+          <Border Classes="key" Classes.active="{Binding PowerActive}" Canvas.Left="130" Canvas.Top="80" Width="4" Height="42" />
+          <Border Classes="homeKey" Classes.active="{Binding HomeActive}" Canvas.Left="57" Canvas.Top="205" IsVisible="{Binding HasHome}" />
+        </Canvas>
+        <Canvas Width="210" Height="260" IsVisible="{Binding IsTablet}">
+          <Border Classes="body" Canvas.Left="10" Canvas.Top="10" Width="180" Height="240" CornerRadius="16" />
+          <Border Classes="key" Classes.active="{Binding PowerActive}" Canvas.Left="140" Canvas.Top="6" Width="34" Height="4" />
+          <Border Classes="key" Classes.active="{Binding VolumeUpActive}" Canvas.Left="190" Canvas.Top="40" Width="4" Height="28" />
+          <Border Classes="key" Classes.active="{Binding VolumeDownActive}" Canvas.Left="190" Canvas.Top="74" Width="4" Height="28" />
+          <Border Classes="homeKey" Classes.active="{Binding HomeActive}" Canvas.Left="87" Canvas.Top="218" IsVisible="{Binding HasHome}" />
+        </Canvas>
+      </Panel>
+    </Grid>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,54 @@
+<Project>
+  <!--
+    Ships the pinned libimobiledevice-suite release (native/win-x64) next to IDeviceStudio.exe,
+    for both `dotnet build` and `dotnet publish`, so end users never download anything manually.
+
+    - build/fetch-native.ps1 runs automatically when native/win-x64 is missing or the pin in
+      build/native-libs.json changed (it verifies the SHA-256 and never pulls "latest").
+    - DLLs are dynamically loaded (LGPL: they stay separate, replaceable files).
+    - Only the CLI tools listed in NativeToolsToShip are shipped. They are started as child
+      processes (GPL tools stay separate programs). Add a tool here only when the app uses it.
+    - NativeLibsNotShipped: DLLs that only the unshipped CLI tools need. readline (GPL-3) and
+      termcap are used by interactive tools like irecovery; nothing we ship imports them.
+      Check the imports again before adding a tool.
+  -->
+  <PropertyGroup>
+    <NativeLibsDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..', 'native', 'win-x64'))</NativeLibsDir>
+    <NativeLibsPinFile>$(MSBuildThisFileDirectory)native-libs.json</NativeLibsPinFile>
+    <NativeLibsStampFile>$(NativeLibsDir).pinned</NativeLibsStampFile>
+    <NativeToolsToShip>idevicerestore.exe;idevicebackup2.exe</NativeToolsToShip>
+    <NativeLibsNotShipped>$(NativeLibsDir)libreadline8.dll;$(NativeLibsDir)libtermcap-0.dll</NativeLibsNotShipped>
+
+    <ShipNativeLibs Condition="'$(ShipNativeLibs)' == ''">true</ShipNativeLibs>
+
+    <!-- Windows PowerShell 5.1 is always present on Windows; the script supports it. -->
+    <NativeLibsFetchCommand>powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "$(MSBuildThisFileDirectory)fetch-native.ps1"</NativeLibsFetchCommand>
+  </PropertyGroup>
+
+  <Target Name="FetchNativeLibs"
+          Condition="'$(ShipNativeLibs)' == 'true'"
+          Inputs="$(NativeLibsPinFile);$(MSBuildThisFileDirectory)fetch-native.ps1"
+          Outputs="$(NativeLibsStampFile)">
+    <Exec Command="$(NativeLibsFetchCommand)" />
+    <Error Condition="!Exists('$(NativeLibsStampFile)')"
+           Text="Native libs missing in $(NativeLibsDir). Run: pwsh build/fetch-native.ps1" />
+  </Target>
+
+  <Target Name="IncludeNativeLibs"
+          Condition="'$(ShipNativeLibs)' == 'true'"
+          DependsOnTargets="FetchNativeLibs"
+          BeforeTargets="AssignTargetPaths">
+    <ItemGroup>
+      <_NativeLibFile Include="$(NativeLibsDir)*.dll;$(NativeLibsDir)versions.txt" Exclude="$(NativeLibsNotShipped)" />
+      <_NativeTool Include="$(NativeToolsToShip)" />
+      <_NativeLibFile Include="@(_NativeTool->'$(NativeLibsDir)%(Identity)')" />
+      <None Include="@(_NativeLibFile)"
+            Link="%(Filename)%(Extension)"
+            CopyToOutputDirectory="PreserveNewest"
+            CopyToPublishDirectory="PreserveNewest"
+            Visible="false" />
+    </ItemGroup>
+    <Error Condition="!Exists('%(_NativeLibFile.FullPath)')"
+           Text="Native file %(_NativeLibFile.Filename)%(_NativeLibFile.Extension) not found in $(NativeLibsDir)." />
+  </Target>
+</Project>

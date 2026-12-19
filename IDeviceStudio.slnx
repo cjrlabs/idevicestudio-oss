@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/IDeviceStudio.App/IDeviceStudio.App.csproj" />
+    <Project Path="src/IDeviceStudio.Core/IDeviceStudio.Core.csproj" />
+    <Project Path="src/IDeviceStudio.Native/IDeviceStudio.Native.csproj" />
+    <Project Path="src/IDeviceStudio.Devices/IDeviceStudio.Devices.csproj" />
+    <Project Path="src/IDeviceStudio.Firmware/IDeviceStudio.Firmware.csproj" />
+    <Project Path="src/IDeviceStudio.Backup/IDeviceStudio.Backup.csproj" />
+    <Project Path="src/IDeviceStudio.Api/IDeviceStudio.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IDeviceStudio.Core.Tests/IDeviceStudio.Core.Tests.csproj" />
+    <Project Path="tests/IDeviceStudio.Devices.Tests/IDeviceStudio.Devices.Tests.csproj" />
+    <Project Path="tests/IDeviceStudio.Firmware.Tests/IDeviceStudio.Firmware.Tests.csproj" />
+    <Project Path="tests/IDeviceStudio.Backup.Tests/IDeviceStudio.Backup.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:IDeviceStudio.App.ViewModels"
+             xmlns:res="using:IDeviceStudio.App.Resources"
+             xmlns:core="using:IDeviceStudio.Core.Devices"
+             x:Class="IDeviceStudio.App.Views.RawDetailsView"
+             x:DataType="vm:RawDetailsViewModel">
+  <Grid Margin="{DynamicResource PagePadding}" RowDefinitions="Auto,Auto,*" MaxWidth="1100" HorizontalAlignment="Stretch">
+    <Grid ColumnDefinitions="Auto,*" Margin="0,0,0,16">
+      <Button VerticalAlignment="Center" Margin="0,0,16,0" Content="{x:Static res:Strings.RawDetailsBack}" Command="{Binding CloseCommand}" />
+      <StackPanel Grid.Column="1" Spacing="2">
+        <TextBlock Classes="title" Text="{x:Static res:Strings.RawDetailsTitle}" />
+        <TextBlock Classes="secondary" Text="{Binding DeviceTitle}" />
+      </StackPanel>
+    </Grid>
+
+    <StackPanel Grid.Row="1" Spacing="10" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto">
+        <TextBox PlaceholderText="{x:Static res:Strings.RawDetailsSearch}" Text="{Binding SearchText}" VerticalAlignment="Center" />
+        <Button Grid.Column="1" Margin="8,0,0,0" Content="{x:Static res:Strings.ActionRefresh}" Command="{Binding RefreshCommand}" />
+        <Button Grid.Column="2" Margin="8,0,0,0" Content="{x:Static res:Strings.RawDetailsCopy}" Command="{Binding CopyCommand}" />
+        <Button Grid.Column="3" Margin="8,0,0,0" Content="{x:Static res:Strings.RawDetailsExportText}" Command="{Binding ExportTextCommand}" />
+        <Button Grid.Column="4" Margin="8,0,0,0" Content="{x:Static res:Strings.RawDetailsExportJson}" Command="{Binding ExportJsonCommand}" />
+      </Grid>
+      <TextBlock Classes="caption" Text="{Binding CountText}" />
+      <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.RawDetailsPrivacy}" />
+      <TextBlock TextWrapping="Wrap" IsVisible="{Binding HasMessage}" Text="{Binding Message}" />
+      <ContentControl Content="{Binding Error}" IsVisible="{Binding HasError}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding IsLoading}">
+        <ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" />
+        <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.RawDetailsLoading}" />
+      </StackPanel>
+    </StackPanel>
+
+    <Border Grid.Row="2" Classes="card" Padding="0" IsVisible="{Binding ShowList}">
+      <ListBox ItemsSource="{Binding Rows}" SelectionMode="Multiple" Background="Transparent">
+        <ListBox.ItemTemplate>
+          <DataTemplate DataType="core:RawDeviceValue">
+            <Grid ColumnDefinitions="220,320,*">
+              <TextBlock Classes="caption" Text="{Binding Source}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Source}" Margin="0,0,12,0" />
+              <SelectableTextBlock Grid.Column="1" Text="{Binding Key}" TextWrapping="Wrap" Margin="0,0,12,0" />
+              <SelectableTextBlock Grid.Column="2" Text="{Binding Value}" TextWrapping="Wrap" FontFamily="Consolas,monospace" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+  </Grid>
+</UserControl>
